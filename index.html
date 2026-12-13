@@ -7,13 +7,14 @@
   <title>بيتزا فرن | طعم لا يُنسى</title>
   <style>
     :root {
-      --cream: #fff7e9;
-      --ink: #24170f;
-      --muted: #745f51;
-      --red: #d6422f;
-      --green: #4e7d4a;
-      --gold: #f5b340;
-      --surface: #fff;
+      --cream: #12100f;
+      --ink: #f7efe8;
+      --muted: #c7bbae;
+      --red: #ff6856;
+      --green: #72a96c;
+      --gold: #ffc861;
+      --surface: #1d1a18;
+      --dark: #0c0b0a;
     }
 
     * { box-sizing: border-box; }
@@ -79,7 +80,7 @@
 
     .presentation-bar {
       padding: 9px 20px;
-      background: var(--ink);
+      background: var(--dark);
       color: #fff;
       text-align: center;
       font-size: 14px;
@@ -96,9 +97,10 @@
       align-items: center;
       gap: 7px;
       padding: 8px 13px;
-      border: 1px solid #e2cdb8;
+      border: 1px solid #4a4037;
       border-radius: 999px;
-      background: #fff;
+      background: var(--surface);
+      color: var(--ink);
       font-weight: 800;
     }
 
@@ -126,9 +128,9 @@
       display: inline-block;
       margin-bottom: 16px;
       padding: 8px 14px;
-      border: 1px solid #e2cdb8;
+      border: 1px solid #4a4037;
       border-radius: 999px;
-      background: rgba(255,255,255,.7);
+      background: rgba(29,26,24,.92);
       color: var(--green);
       font-weight: 800;
     }
@@ -190,7 +192,7 @@
       width: 430px;
       height: 430px;
       border-radius: 50%;
-      background: #f4d499;
+      background: #4a3525;
     }
 
     .pizza {
@@ -207,7 +209,7 @@
       bottom: 35px;
       padding: 16px 20px;
       border-radius: 16px;
-      background: #fff;
+      background: var(--surface);
       box-shadow: 0 14px 35px rgba(70,42,24,.13);
       font-weight: 800;
     }
@@ -220,7 +222,7 @@
 
     .section {
       padding-block: 85px;
-      background: #fff;
+      background: var(--surface);
     }
 
     .section-head {
@@ -251,16 +253,16 @@
 
     .card {
       overflow: hidden;
-      border: 1px solid #eee1d3;
+      border: 1px solid #3d342c;
       border-radius: 20px;
-      background: #fff;
+      background: var(--surface);
     }
 
     .card-art {
       height: 210px;
       display: grid;
       place-items: center;
-      background: #f8ead8;
+      background: #2b261f;
     }
 
     .card-art img {
@@ -308,7 +310,7 @@
     .tag {
       padding: 6px 10px;
       border-radius: 999px;
-      background: #f7efe5;
+      background: #302920;
       color: var(--muted);
       font-size: 12px;
     }
@@ -323,7 +325,7 @@
 
     .story {
       padding-block: 85px;
-      background: var(--green);
+      background: #173524;
       color: #fff;
     }
 
@@ -377,9 +379,9 @@
 
     .review-card {
       padding: 26px;
-      border: 1px solid #eee1d3;
+      border: 1px solid #3d342c;
       border-radius: 20px;
-      background: #fff;
+      background: var(--surface);
       line-height: 1.8;
     }
 
@@ -411,7 +413,7 @@
 
     footer {
       padding-block: 38px;
-      background: var(--ink);
+      background: var(--dark);
       color: #fff;
     }
 
@@ -451,7 +453,7 @@
       width: min(520px, 100%);
       padding: 28px;
       border-radius: 22px;
-      background: #fff;
+      background: var(--surface);
       box-shadow: 0 24px 70px rgba(0,0,0,.28);
     }
 
@@ -465,8 +467,8 @@
     }
 
     .modal-close {
-      border: 1px solid #ddd;
-      background: #fff;
+      border: 1px solid #4a4037;
+      background: var(--surface);
       color: var(--ink);
       cursor: pointer;
     }
