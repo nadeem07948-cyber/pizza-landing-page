@@ -1004,8 +1004,7 @@
     document.querySelector('[data-close-cart]').addEventListener('click', closeCartModal);
     document.querySelector('[data-cart-order]').addEventListener('click', () => {
       updateOrderSummary();
-      closeCartModal();
-      openOrderModal();
+      window.open(whatsappOrder.href, '_blank', 'noopener');
     });
     orderModal.addEventListener('click', event => {
       if (event.target === orderModal) closeOrderModal();
@@ -1025,7 +1024,7 @@
         selectedItems.push({ ar: button.dataset.add, en: button.dataset.addEn });
         renderCart();
         updateOrderSummary();
-        openOrderModal();
+        openCartModal();
       });
     });
 
