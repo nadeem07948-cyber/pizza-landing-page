@@ -49,6 +49,19 @@
       gap: 10px;
     }
 
+    .lang-toggle {
+      min-width: 48px;
+      min-height: 48px;
+      border: 1px solid #4a4037;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
     .logo {
       display: flex;
       align-items: center;
@@ -562,8 +575,8 @@
 </head>
 <body>
   <div class="presentation-bar">
-    <span>نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك</span>
-    <a href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85" target="_blank" rel="noopener">تواصل معي عبر واتساب ←</a>
+    <span data-i18n="presentation">نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك</span>
+    <a data-i18n="presentation_contact" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85" target="_blank" rel="noopener">تواصل معي عبر واتساب ←</a>
   </div>
 
   <header class="container nav">
@@ -572,34 +585,35 @@
       <span>بيتزا فِرْن</span>
     </a>
     <nav class="nav-links" aria-label="التنقل الرئيسي">
-      <a href="#home">الرئيسية</a>
-      <a href="#menu">قائمة الطعام</a>
-      <a href="#story">قصتنا</a>
-      <a href="#reviews">آراء العملاء</a>
+      <a data-i18n="nav_home" href="#home">الرئيسية</a>
+      <a data-i18n="nav_menu" href="#menu">قائمة الطعام</a>
+      <a data-i18n="nav_story" href="#story">قصتنا</a>
+      <a data-i18n="nav_reviews" href="#reviews">آراء العملاء</a>
     </nav>
     <div class="nav-actions">
-      <span class="cart-counter" aria-live="polite">🛒 السلة <span class="cart-count">0</span></span>
-      <button class="btn" type="button" data-open-order>اطلب الآن</button>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">EN</button>
+      <span class="cart-counter" aria-live="polite">🛒 <span data-i18n="cart">السلة</span> <span class="cart-count">0</span></span>
+      <button class="btn" type="button" data-open-order data-i18n="order_now">اطلب الآن</button>
     </div>
   </header>
 
   <main>
     <section class="container hero" id="home">
       <div>
-        <div class="kicker">🔥 تُخبز طازجة كل يوم</div>
-        <h1>بيتزا بحبّ <span>إيطالي</span> ونكهة عربية</h1>
-        <p class="hero-copy">
+        <div class="kicker" data-i18n="fresh_daily">🔥 تُخبز طازجة كل يوم</div>
+        <h1 data-i18n="hero_title">بيتزا بحبّ <span>إيطالي</span> ونكهة عربية</h1>
+        <p class="hero-copy" data-i18n="hero_copy">
           عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية.
           نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.
         </p>
         <div class="actions">
-          <a class="btn" href="#menu">استكشف القائمة</a>
-          <a class="text-link" href="#story">تعرف على قصتنا ←</a>
+          <a class="btn" data-i18n="explore_menu" href="#menu">استكشف القائمة</a>
+          <a class="text-link" data-i18n="our_story" href="#story">تعرف على قصتنا ←</a>
         </div>
         <div class="trust">
-          <div><strong>4.9</strong>تقييم العملاء</div>
-          <div><strong>25 دقيقة</strong>وقت التحضير</div>
-          <div><strong>100%</strong>مكونات طازجة</div>
+          <div><strong>4.9</strong><span data-i18n="rating">تقييم العملاء</span></div>
+          <div><strong data-i18n="prep_time">25 دقيقة</strong><span data-i18n="prep_label">وقت التحضير</span></div>
+          <div><strong>100%</strong><span data-i18n="fresh_ingredients">مكونات طازجة</span></div>
         </div>
       </div>
 
@@ -628,7 +642,7 @@
             <circle cx="370" cy="255" r="11"/>
           </g>
         </svg>
-        <div class="badge">اليوم فقط <span>خصم 20%</span></div>
+        <div class="badge"><span data-i18n="today_only">اليوم فقط</span> <span data-i18n="discount">خصم 20%</span></div>
       </div>
     </section>
 
@@ -636,10 +650,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">اختياراتنا المفضلة</div>
-            <h2>بيتزا تحبها من النظرة الأولى</h2>
+            <div class="kicker" data-i18n="favorite_choices">اختياراتنا المفضلة</div>
+            <h2 data-i18n="menu_title">بيتزا تحبها من النظرة الأولى</h2>
           </div>
-          <p>وصفات مميزة تجمع بين المذاق الكلاسيكي والإبداع، محضرة بعجينة يومية ومكونات طازجة.</p>
+          <p data-i18n="menu_intro">وصفات مميزة تجمع بين المذاق الكلاسيكي والإبداع، محضرة بعجينة يومية ومكونات طازجة.</p>
         </div>
 
         <div class="grid">
@@ -648,10 +662,10 @@
               <img src="./pizza-margherita.png" alt="بيتزا مارجرِتا طازجة" loading="lazy">
             </div>
             <div class="card-body">
-              <div class="card-title"><h3>مارجرِتا الكلاسيكية</h3><span class="price">3.20 د.أ</span></div>
-              <p>صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.</p>
-              <div class="tags"><span class="tag">نباتية</span><span class="tag">الأكثر طلباً</span></div>
-              <button class="btn add-btn" type="button" data-add="مارجرِتا الكلاسيكية">أضف إلى السلة</button>
+              <div class="card-title"><h3 data-i18n="margherita_name">مارجرِتا الكلاسيكية</h3><span class="price" data-i18n="margherita_price">3.20 د.أ</span></div>
+              <p data-i18n="margherita_desc">صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.</p>
+              <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="most_ordered">الأكثر طلباً</span></div>
+              <button class="btn add-btn" type="button" data-add="مارجرِتا الكلاسيكية" data-add-en="Classic Margherita" data-i18n="add_to_cart">أضف إلى السلة</button>
             </div>
           </article>
 
@@ -660,10 +674,10 @@
               <img src="./pizza-chicken.png" alt="بيتزا دجاج حارة" loading="lazy">
             </div>
             <div class="card-body">
-              <div class="card-title"><h3>بيتزا دجاج حارة</h3><span class="price">4.80 د.أ</span></div>
-              <p>دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.</p>
-              <div class="tags"><span class="tag">حارة</span><span class="tag">غنية بالدجاج</span></div>
-              <button class="btn add-btn" type="button" data-add="بيتزا دجاج حارة">أضف إلى السلة</button>
+              <div class="card-title"><h3 data-i18n="chicken_name">بيتزا دجاج حارة</h3><span class="price" data-i18n="chicken_price">4.80 د.أ</span></div>
+              <p data-i18n="chicken_desc">دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.</p>
+              <div class="tags"><span class="tag" data-i18n="spicy">حارة</span><span class="tag" data-i18n="chicken_rich">غنية بالدجاج</span></div>
+              <button class="btn add-btn" type="button" data-add="بيتزا دجاج حارة" data-add-en="Spicy Chicken Pizza" data-i18n="add_to_cart">أضف إلى السلة</button>
             </div>
           </article>
 
@@ -672,10 +686,10 @@
               <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="بيتزا خضار طازجة" loading="lazy">
             </div>
             <div class="card-body">
-              <div class="card-title"><h3>حديقة الخضار</h3><span class="price">3.50 د.أ</span></div>
-              <p>فلفل ملون، زيتون، فطر، بصل أحمر وجبنة فيتا.</p>
-              <div class="tags"><span class="tag">نباتية</span><span class="tag">خفيفة</span></div>
-              <button class="btn add-btn" type="button" data-add="حديقة الخضار">أضف إلى السلة</button>
+              <div class="card-title"><h3 data-i18n="veg_name">حديقة الخضار</h3><span class="price" data-i18n="veg_price">3.50 د.أ</span></div>
+              <p data-i18n="veg_desc">فلفل ملون، زيتون، فطر، بصل أحمر وجبنة فيتا.</p>
+              <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="light">خفيفة</span></div>
+              <button class="btn add-btn" type="button" data-add="حديقة الخضار" data-add-en="Garden Vegetable Pizza" data-i18n="add_to_cart">أضف إلى السلة</button>
             </div>
           </article>
         </div>
@@ -685,39 +699,39 @@
     <section class="story" id="story">
       <div class="container story-grid">
         <div>
-          <div class="kicker">من قلب الفرن</div>
-          <h2>سرّنا بسيط: مكونات جيدة ووقت كافٍ</h2>
-          <p>نترك عجينتنا تتخمر ببطء لمدة 48 ساعة، لأن النكهة لا تُستعجل. كل بيتزا تُحضّر عند طلبك، وتُخبز في فرن حجري بدرجة حرارة عالية.</p>
+          <div class="kicker" data-i18n="from_oven">من قلب الفرن</div>
+          <h2 data-i18n="story_title">سرّنا بسيط: مكونات جيدة ووقت كافٍ</h2>
+          <p data-i18n="story_copy">نترك عجينتنا تتخمر ببطء لمدة 48 ساعة، لأن النكهة لا تُستعجل. كل بيتزا تُحضّر عند طلبك، وتُخبز في فرن حجري بدرجة حرارة عالية.</p>
         </div>
         <div class="story-list">
-          <div class="story-item"><strong>عجينة مخمرة 48 ساعة</strong>قوام خفيف وحواف مقرمشة.</div>
-          <div class="story-item"><strong>فرن حجري</strong>خبز سريع يحافظ على النكهة.</div>
-          <div class="story-item"><strong>مكونات يومية</strong>خضار وجبن من موردين موثوقين.</div>
-          <div class="story-item"><strong>وصفات أصلية</strong>توازن مدروس بين الطعم والملمس.</div>
+          <div class="story-item"><strong data-i18n="fermented_title">عجينة مخمرة 48 ساعة</strong><span data-i18n="fermented_copy">قوام خفيف وحواف مقرمشة.</span></div>
+          <div class="story-item"><strong data-i18n="stone_title">فرن حجري</strong><span data-i18n="stone_copy">خبز سريع يحافظ على النكهة.</span></div>
+          <div class="story-item"><strong data-i18n="daily_title">مكونات يومية</strong><span data-i18n="daily_copy">خضار وجبن من موردين موثوقين.</span></div>
+          <div class="story-item"><strong data-i18n="recipes_title">وصفات أصلية</strong><span data-i18n="recipes_copy">توازن مدروس بين الطعم والملمس.</span></div>
         </div>
       </div>
     </section>
 
     <section class="container reviews" id="reviews">
       <div class="reviews-head">
-        <div class="kicker">آراء عملائنا</div>
-        <h2>يقولون عنّا</h2>
+        <div class="kicker" data-i18n="customer_reviews">آراء عملائنا</div>
+        <h2 data-i18n="reviews_title">يقولون عنّا</h2>
       </div>
       <div class="review-grid">
         <article class="review-card">
           <div class="stars">★★★★★</div>
-          <p>“عجينة خفيفة ومقرمشة، والجبن يذوب بطريقة جميلة. أصبحت مارجرِتا هي طلبنا الدائم.”</p>
-          <strong>سارة أحمد</strong><span>عميلة مميزة</span>
+          <p data-i18n="review_1">“عجينة خفيفة ومقرمشة، والجبن يذوب بطريقة جميلة. أصبحت مارجرِتا هي طلبنا الدائم.”</p>
+          <strong data-i18n="reviewer_1">سارة أحمد</strong><span data-i18n="role_1">عميلة مميزة</span>
         </article>
         <article class="review-card">
           <div class="stars">★★★★★</div>
-          <p>“البيبروني حارة ومتوازنة، والوصول كان سريعاً والبيتزا لا تزال ساخنة.”</p>
-          <strong>محمد خالد</strong><span>عميل دائم</span>
+          <p data-i18n="review_2">“البيتزا حارة ومتوازنة، والوصول كان سريعاً والبيتزا لا تزال ساخنة.”</p>
+          <strong data-i18n="reviewer_2">محمد خالد</strong><span data-i18n="role_2">عميل دائم</span>
         </article>
         <article class="review-card">
           <div class="stars">★★★★★</div>
-          <p>“خيارات الخضار طازجة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”</p>
-          <strong>ليان يوسف</strong><span>عميلة جديدة</span>
+          <p data-i18n="review_3">“خيارات الخضار طازجة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”</p>
+          <strong data-i18n="reviewer_3">ليان يوسف</strong><span data-i18n="role_3">عميلة جديدة</span>
         </article>
       </div>
     </section>
@@ -727,41 +741,161 @@
     <div class="container footer-inner">
       <div>
         <a class="logo" href="#home"><span class="logo-mark">🍕</span><span>بيتزا فِرْن</span></a>
-        <p>مُخبوزة بحب، تُقدَّم ساخنة — كل يوم من 2 ظهرًا حتى 11 مساءً.</p>
+        <p data-i18n="footer_hours">مُخبوزة بحب، تُقدَّم ساخنة — كل يوم من 2 ظهرًا حتى 11 مساءً.</p>
       </div>
       <div class="footer-links">
-        <strong>روابط سريعة</strong>
-        <a href="#menu">قائمة الطعام</a>
-        <a href="#story">قصتنا</a>
-        <a href="#reviews">آراء العملاء</a>
-        <a href="https://maps.google.com/?q=Amman" target="_blank" rel="noopener">عرض موقعنا على الخريطة</a>
+        <strong data-i18n="quick_links">روابط سريعة</strong>
+        <a data-i18n="nav_menu" href="#menu">قائمة الطعام</a>
+        <a data-i18n="nav_story" href="#story">قصتنا</a>
+        <a data-i18n="nav_reviews" href="#reviews">آراء العملاء</a>
+        <a data-i18n="map_link" href="https://maps.google.com/?q=Amman" target="_blank" rel="noopener">عرض موقعنا على الخريطة</a>
       </div>
       <div class="footer-links">
-        <strong>تواصل معنا</strong>
+        <strong data-i18n="contact_us">تواصل معنا</strong>
         <a href="tel:+962796959724">+962 79 695 9724</a>
-        <a href="https://wa.me/962796959724" target="_blank" rel="noopener">واتساب</a>
+        <a data-i18n="whatsapp" href="https://wa.me/962796959724" target="_blank" rel="noopener">واتساب</a>
       </div>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
     <div class="modal">
-      <h2 id="order-title">طلب سريع عبر واتساب</h2>
-      <p id="order-summary">اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.</p>
+      <h2 id="order-title" data-i18n="order_title">طلب سريع عبر واتساب</h2>
+      <p id="order-summary" data-i18n="order_summary">اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.</p>
       <div class="modal-actions">
-        <a class="btn" id="whatsapp-order" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%81%D9%90%D8%B1%D9%92%D9%86" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
-        <button class="btn modal-close" type="button" data-close-order>العودة للموقع</button>
+        <a class="btn" id="whatsapp-order" data-i18n="send_order" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%81%D9%90%D8%B1%D9%92%D9%86" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+        <button class="btn modal-close" type="button" data-close-order data-i18n="back_to_site">العودة للموقع</button>
       </div>
     </div>
   </div>
 
   <script>
+    const translations = {
+      ar: {
+        presentation: 'نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك',
+        presentation_contact: 'تواصل معي عبر واتساب ←',
+        nav_home: 'الرئيسية', nav_menu: 'قائمة الطعام', nav_story: 'قصتنا', nav_reviews: 'آراء العملاء',
+        cart: 'السلة', order_now: 'اطلب الآن',
+        fresh_daily: '🔥 تُخبز طازجة كل يوم',
+        hero_title: 'بيتزا بحبّ <span>إيطالي</span> ونكهة عربية',
+        hero_copy: 'عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية. نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.',
+        explore_menu: 'استكشف القائمة', our_story: 'تعرف على قصتنا ←',
+        rating: 'تقييم العملاء', prep_time: '25 دقيقة', prep_label: 'وقت التحضير', fresh_ingredients: 'مكونات طازجة',
+        today_only: 'اليوم فقط', discount: 'خصم 20%',
+        favorite_choices: 'اختياراتنا المفضلة', menu_title: 'بيتزا تحبها من النظرة الأولى',
+        menu_intro: 'وصفات مميزة تجمع بين المذاق الكلاسيكي والإبداع، محضرة بعجينة يومية ومكونات طازجة.',
+        margherita_name: 'مارجرِتا الكلاسيكية', margherita_price: '3.20 د.أ',
+        margherita_desc: 'صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.',
+        chicken_name: 'بيتزا دجاج حارة', chicken_price: '4.80 د.أ',
+        chicken_desc: 'دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.',
+        veg_name: 'حديقة الخضار', veg_price: '3.50 د.أ',
+        veg_desc: 'فلفل ملون، زيتون، فطر، بصل أحمر وجبنة فيتا.',
+        vegetarian: 'نباتية', most_ordered: 'الأكثر طلباً', spicy: 'حارة', chicken_rich: 'غنية بالدجاج', light: 'خفيفة',
+        add_to_cart: 'أضف إلى السلة',
+        from_oven: 'من قلب الفرن', story_title: 'سرّنا بسيط: مكونات جيدة ووقت كافٍ',
+        story_copy: 'نترك عجينتنا تتخمر ببطء لمدة 48 ساعة، لأن النكهة لا تُستعجل. كل بيتزا تُحضّر عند طلبك، وتُخبز في فرن حجري بدرجة حرارة عالية.',
+        fermented_title: 'عجينة مخمرة 48 ساعة', fermented_copy: 'قوام خفيف وحواف مقرمشة.',
+        stone_title: 'فرن حجري', stone_copy: 'خبز سريع يحافظ على النكهة.',
+        daily_title: 'مكونات يومية', daily_copy: 'خضار وجبن من موردين موثوقين.',
+        recipes_title: 'وصفات أصلية', recipes_copy: 'توازن مدروس بين الطعم والملمس.',
+        customer_reviews: 'آراء عملائنا', reviews_title: 'يقولون عنّا',
+        review_1: '“عجينة خفيفة ومقرمشة، والجبن يذوب بطريقة جميلة. أصبحت مارجرِتا هي طلبنا الدائم.”',
+        reviewer_1: 'سارة أحمد', role_1: 'عميلة مميزة',
+        review_2: '“البيتزا حارة ومتوازنة، والوصول كان سريعاً والبيتزا لا تزال ساخنة.”',
+        reviewer_2: 'محمد خالد', role_2: 'عميل دائم',
+        review_3: '“خيارات الخضار طازجة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”',
+        reviewer_3: 'ليان يوسف', role_3: 'عميلة جديدة',
+        footer_hours: 'مُخبوزة بحب، تُقدَّم ساخنة — كل يوم من 2 ظهرًا حتى 11 مساءً.',
+        quick_links: 'روابط سريعة', map_link: 'عرض موقعنا على الخريطة', contact_us: 'تواصل معنا', whatsapp: 'واتساب',
+        order_title: 'طلب سريع عبر واتساب', order_summary: 'اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.',
+        send_order: 'إرسال الطلب عبر واتساب', back_to_site: 'العودة للموقع',
+        order_selected: 'اختياراتك', send_prompt: 'اضغط للإرسال عبر واتساب.',
+        generic_order: 'مرحباً، أود طلب بيتزا من موقع بيتزا فِرْن',
+        item_order: 'مرحباً، أود طلب'
+      },
+      en: {
+        presentation: 'Demo design — fully customizable for your restaurant brand',
+        presentation_contact: 'Contact me on WhatsApp ←',
+        nav_home: 'Home', nav_menu: 'Menu', nav_story: 'Our Story', nav_reviews: 'Reviews',
+        cart: 'Cart', order_now: 'Order Now',
+        fresh_daily: '🔥 Freshly baked every day',
+        hero_title: 'Pizza with <span>Italian</span> love and Arabic flavor',
+        hero_copy: '48-hour fermented dough, fresh tomatoes, premium cheese, and carefully selected ingredients. Baked in a stone oven and served hot and crisp.',
+        explore_menu: 'Explore Menu', our_story: 'Discover our story ←',
+        rating: 'Customer rating', prep_time: '25 minutes', prep_label: 'Preparation time', fresh_ingredients: 'Fresh ingredients',
+        today_only: 'Today only', discount: '20% off',
+        favorite_choices: 'Our favorites', menu_title: 'Pizza you will love at first sight',
+        menu_intro: 'Distinctive recipes blending classic flavor with creativity, made with daily dough and fresh ingredients.',
+        margherita_name: 'Classic Margherita', margherita_price: '3.20 JOD',
+        margherita_desc: 'Tomato sauce, mozzarella, fresh basil, and extra virgin olive oil.',
+        chicken_name: 'Spicy Chicken Pizza', chicken_price: '4.80 JOD',
+        chicken_desc: 'Seasoned chicken, tomato sauce, mozzarella, red onion, and fresh vegetables.',
+        veg_name: 'Garden Vegetables', veg_price: '3.50 JOD',
+        veg_desc: 'Colorful peppers, olives, mushrooms, red onion, and feta cheese.',
+        vegetarian: 'Vegetarian', most_ordered: 'Most ordered', spicy: 'Spicy', chicken_rich: 'Chicken rich', light: 'Light',
+        add_to_cart: 'Add to Cart',
+        from_oven: 'From the oven', story_title: 'Our secret is simple: good ingredients and enough time',
+        story_copy: 'We let our dough ferment slowly for 48 hours because flavor cannot be rushed. Every pizza is prepared to order and baked in a hot stone oven.',
+        fermented_title: '48-hour fermented dough', fermented_copy: 'Light texture and crisp edges.',
+        stone_title: 'Stone oven', stone_copy: 'Fast baking that preserves flavor.',
+        daily_title: 'Daily ingredients', daily_copy: 'Vegetables and cheese from trusted suppliers.',
+        recipes_title: 'Original recipes', recipes_copy: 'A balanced mix of flavor and texture.',
+        customer_reviews: 'Customer reviews', reviews_title: 'What they say',
+        review_1: '“Light, crisp dough and beautifully melted cheese. Margherita has become our regular order.”',
+        reviewer_1: 'Sarah Ahmed', role_1: 'Featured customer',
+        review_2: '“The pizza is spicy and well balanced, and it arrived quickly while still hot.”',
+        reviewer_2: 'Mohammad Khalid', role_2: 'Regular customer',
+        review_3: '“The vegetable options are very fresh and the service is excellent. Worth repeating.”',
+        reviewer_3: 'Layan Youssef', role_3: 'New customer',
+        footer_hours: 'Made with love, served hot — every day from 2 PM to 11 PM.',
+        quick_links: 'Quick links', map_link: 'View our location on the map', contact_us: 'Contact us', whatsapp: 'WhatsApp',
+        order_title: 'Quick WhatsApp Order', order_summary: 'Choose an item from the menu or send a general order to Pizza Furn.',
+        send_order: 'Send Order on WhatsApp', back_to_site: 'Back to site',
+        order_selected: 'Your choices', send_prompt: 'Tap to send on WhatsApp.',
+        generic_order: 'Hello, I would like to order a pizza from Pizza Furn',
+        item_order: 'Hello, I would like to order'
+      }
+    };
+
     const cartCount = document.querySelector('.cart-count');
     const orderModal = document.querySelector('#order-modal');
     const orderSummary = document.querySelector('#order-summary');
     const whatsappOrder = document.querySelector('#whatsapp-order');
+    const langToggle = document.querySelector('[data-lang-toggle]');
+    let currentLang = localStorage.getItem('pizza-lang') || 'ar';
     let count = 0;
     let selectedItems = [];
+
+    function updateOrderSummary() {
+      const t = translations[currentLang];
+      if (!selectedItems.length) {
+        orderSummary.textContent = t.order_summary;
+        whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(t.generic_order)}`;
+        return;
+      }
+      const itemText = selectedItems.map(item => item[currentLang]).join(currentLang === 'ar' ? '، ' : ', ');
+      orderSummary.textContent = `${t.order_selected}: ${itemText}. ${t.send_prompt}`;
+      whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(`${t.item_order} ${itemText} ${currentLang === 'ar' ? 'من موقع بيتزا فِرْن' : 'from Pizza Furn'}`)}`;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = lang === 'ar' ? 'بيتزا فرن | طعم لا يُنسى' : 'Pizza Furn | Unforgettable Taste';
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (!t[key]) return;
+        if (key === 'hero_title') element.innerHTML = t[key];
+        else element.textContent = t[key];
+      });
+      langToggle.textContent = lang === 'ar' ? 'EN' : 'ع';
+      langToggle.setAttribute('aria-label', lang === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
+      document.querySelector('.nav-links').setAttribute('aria-label', lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
+      localStorage.setItem('pizza-lang', lang);
+      updateOrderSummary();
+    }
 
     function openOrderModal() {
       orderModal.classList.add('open');
@@ -772,15 +906,12 @@
       orderModal.classList.remove('open');
     }
 
-    document.querySelectorAll('[data-open-order]').forEach(button => {
-      button.addEventListener('click', openOrderModal);
-    });
-
+    langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+    document.querySelectorAll('[data-open-order]').forEach(button => button.addEventListener('click', openOrderModal));
     document.querySelector('[data-close-order]').addEventListener('click', closeOrderModal);
     orderModal.addEventListener('click', event => {
       if (event.target === orderModal) closeOrderModal();
     });
-
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeOrderModal();
     });
@@ -788,14 +919,14 @@
     document.querySelectorAll('[data-add]').forEach(button => {
       button.addEventListener('click', () => {
         count += 1;
-        selectedItems.push(button.dataset.add);
+        selectedItems.push({ ar: button.dataset.add, en: button.dataset.addEn });
         cartCount.textContent = count;
-        const itemText = selectedItems.join('، ');
-        orderSummary.textContent = `اختياراتك: ${itemText}. اضغط للإرسال عبر واتساب.`;
-        whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(`مرحباً، أود طلب ${itemText} من موقع بيتزا فِرْن`)}`;
+        updateOrderSummary();
         openOrderModal();
       });
     });
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
