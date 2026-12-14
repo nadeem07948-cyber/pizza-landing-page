@@ -134,6 +134,8 @@
       background: var(--surface);
       color: var(--ink);
       font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .cart-count {
@@ -519,6 +521,39 @@
       cursor: pointer;
     }
 
+    .cart-items {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #4a4037;
+      border-radius: 14px;
+      background: #29231e;
+    }
+
+    .cart-item button {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: #ff6b61;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      margin: 16px 0;
+    }
+
     @media (max-width: 820px) {
       html { scroll-padding-top: 165px; }
       section[id] { scroll-margin-top: 165px; }
@@ -592,7 +627,7 @@
     </nav>
     <div class="nav-actions">
       <button class="lang-toggle" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">EN</button>
-      <span class="cart-counter" aria-live="polite">🛒 <span data-i18n="cart">السلة</span> <span class="cart-count">0</span></span>
+      <button class="cart-counter" type="button" data-open-cart aria-live="polite">🛒 <span data-i18n="cart">السلة</span> <span class="cart-count">0</span></button>
       <button class="btn" type="button" data-open-order data-i18n="order_now">اطلب الآن</button>
     </div>
   </header>
@@ -766,6 +801,17 @@
         <a class="btn" id="whatsapp-order" data-i18n="send_order" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%81%D9%90%D8%B1%D9%92%D9%86" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
         <button class="btn modal-close" type="button" data-close-order data-i18n="back_to_site">العودة للموقع</button>
       </div>
+
+      <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="modal">
+          <h2 id="cart-title" data-i18n="cart_title">سلة الطلب</h2>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="modal-actions">
+            <button class="btn" type="button" data-cart-order data-i18n="send_order">إرسال الطلب عبر واتساب</button>
+            <button class="btn modal-close" type="button" data-close-cart data-i18n="back_to_site">العودة للموقع</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -776,7 +822,7 @@
         presentation: 'نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك',
         presentation_contact: 'تواصل معي عبر واتساب ←',
         nav_home: 'الرئيسية', nav_menu: 'قائمة الطعام', nav_story: 'قصتنا', nav_reviews: 'آراء العملاء',
-        cart: 'السلة', order_now: 'اطلب الآن',
+        cart: 'السلة', cart_title: 'سلة الطلب', cart_empty: 'السلة فارغة.', remove: 'حذف', order_now: 'اطلب الآن',
         fresh_daily: '🔥 تُخبز طازجة كل يوم',
         hero_title: 'بيتزا بحبّ <span>إيطالي</span> ونكهة عربية',
         hero_copy: 'عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية. نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.',
@@ -819,7 +865,7 @@
         presentation: 'Demo design — fully customizable for your restaurant brand',
         presentation_contact: 'Contact me on WhatsApp ←',
         nav_home: 'Home', nav_menu: 'Menu', nav_story: 'Our Story', nav_reviews: 'Reviews',
-        cart: 'Cart', order_now: 'Order Now',
+        cart: 'Cart', cart_title: 'Your Cart', cart_empty: 'Your cart is empty.', remove: 'Remove', order_now: 'Order Now',
         fresh_daily: '🔥 Freshly baked every day',
         hero_title: 'Pizza with <span>Italian</span> love and Arabic flavor',
         hero_copy: '48-hour fermented dough, fresh tomatoes, premium cheese, and carefully selected ingredients. Baked in a stone oven and served hot and crisp.',
@@ -861,11 +907,12 @@
 
     const cartCount = document.querySelector('.cart-count');
     const orderModal = document.querySelector('#order-modal');
+    const cartModal = document.querySelector('#cart-modal');
     const orderSummary = document.querySelector('#order-summary');
     const whatsappOrder = document.querySelector('#whatsapp-order');
+    const cartItems = document.querySelector('#cart-items');
     const langToggle = document.querySelector('[data-lang-toggle]');
     let currentLang = localStorage.getItem('pizza-lang') || 'ar';
-    let count = 0;
     let selectedItems = [];
 
     function updateOrderSummary() {
@@ -878,6 +925,35 @@
       const itemText = selectedItems.map(item => item[currentLang]).join(currentLang === 'ar' ? '، ' : ', ');
       orderSummary.textContent = `${t.order_selected}: ${itemText}. ${t.send_prompt}`;
       whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(`${t.item_order} ${itemText} ${currentLang === 'ar' ? 'من موقع بيتزا فِرْن' : 'from Pizza Furn'}`)}`;
+    }
+
+    function renderCart() {
+      const t = translations[currentLang];
+      cartCount.textContent = selectedItems.length;
+      cartItems.innerHTML = '';
+      if (!selectedItems.length) {
+        const empty = document.createElement('p');
+        empty.className = 'cart-empty';
+        empty.textContent = t.cart_empty;
+        cartItems.appendChild(empty);
+        return;
+      }
+      selectedItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        const name = document.createElement('span');
+        name.textContent = item[currentLang];
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = t.remove;
+        remove.addEventListener('click', () => {
+          selectedItems.splice(index, 1);
+          renderCart();
+          updateOrderSummary();
+        });
+        row.append(name, remove);
+        cartItems.appendChild(row);
+      });
     }
 
     function applyLanguage(lang) {
@@ -896,6 +972,7 @@
       langToggle.setAttribute('aria-label', lang === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
       document.querySelector('.nav-links').setAttribute('aria-label', lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
       localStorage.setItem('pizza-lang', lang);
+      renderCart();
       updateOrderSummary();
     }
 
@@ -908,21 +985,43 @@
       orderModal.classList.remove('open');
     }
 
+    function openCartModal() {
+      renderCart();
+      cartModal.classList.add('open');
+      cartModal.querySelector('[data-close-cart]').focus();
+    }
+
+    function closeCartModal() {
+      cartModal.classList.remove('open');
+    }
+
     langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
     document.querySelectorAll('[data-open-order]').forEach(button => button.addEventListener('click', openOrderModal));
+    document.querySelector('[data-open-cart]').addEventListener('click', openCartModal);
     document.querySelector('[data-close-order]').addEventListener('click', closeOrderModal);
+    document.querySelector('[data-close-cart]').addEventListener('click', closeCartModal);
+    document.querySelector('[data-cart-order]').addEventListener('click', () => {
+      updateOrderSummary();
+      closeCartModal();
+      openOrderModal();
+    });
     orderModal.addEventListener('click', event => {
       if (event.target === orderModal) closeOrderModal();
     });
+    cartModal.addEventListener('click', event => {
+      if (event.target === cartModal) closeCartModal();
+    });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeOrderModal();
+      if (event.key === 'Escape') {
+        closeOrderModal();
+        closeCartModal();
+      }
     });
 
     document.querySelectorAll('[data-add]').forEach(button => {
       button.addEventListener('click', () => {
-        count += 1;
         selectedItems.push({ ar: button.dataset.add, en: button.dataset.addEn });
-        cartCount.textContent = count;
+        renderCart();
         updateOrderSummary();
         openOrderModal();
       });
