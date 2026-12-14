@@ -18,7 +18,10 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 145px;
+    }
     body {
       margin: 0;
       background: var(--cream);
@@ -79,6 +82,11 @@
     }
 
     .presentation-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
       padding: 9px 20px;
       background: var(--dark);
       color: #fff;
@@ -88,7 +96,7 @@
     }
 
     .presentation-bar a {
-      margin-inline-start: 8px;
+      margin-inline-start: 0;
       color: #ffd37a;
       font-weight: 800;
     }
@@ -502,6 +510,13 @@
 
     @media (max-width: 500px) {
       .container { width: min(100% - 28px, 1180px); }
+      html { scroll-padding-top: 125px; }
+      .presentation-bar {
+        gap: 4px 8px;
+        padding: 7px 10px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
       .nav .btn { padding-inline: 14px; font-size: 14px; }
       h1 { font-size: 43px; }
       .trust { gap: 14px; }
@@ -514,7 +529,7 @@
 </head>
 <body>
   <div class="presentation-bar">
-    نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك
+    <span>نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك</span>
     <a href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85" target="_blank" rel="noopener">تواصل معي عبر واتساب ←</a>
   </div>
 
