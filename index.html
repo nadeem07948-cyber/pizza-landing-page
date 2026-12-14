@@ -43,6 +43,12 @@
       gap: 24px;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .logo {
       display: flex;
       align-items: center;
@@ -99,6 +105,10 @@
       margin-inline-start: 0;
       color: #ffd37a;
       font-weight: 800;
+    }
+
+    section[id] {
+      scroll-margin-top: 145px;
     }
 
     .cart-counter {
@@ -491,6 +501,8 @@
     }
 
     @media (max-width: 820px) {
+      html { scroll-padding-top: 165px; }
+      section[id] { scroll-margin-top: 165px; }
       .nav-links { display: none; }
       .hero {
         grid-template-columns: 1fr;
@@ -510,12 +522,27 @@
 
     @media (max-width: 500px) {
       .container { width: min(100% - 28px, 1180px); }
-      html { scroll-padding-top: 125px; }
+      html { scroll-padding-top: 190px; }
+      section[id] { scroll-margin-top: 190px; }
       .presentation-bar {
         gap: 4px 8px;
         padding: 7px 10px;
         font-size: 14px;
         line-height: 1.45;
+      }
+      .nav {
+        min-height: 0;
+        padding-block: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .cart-counter {
+        padding: 7px 11px;
+        font-size: 13px;
       }
       .nav .btn { padding-inline: 14px; font-size: 14px; }
       h1 { font-size: 43px; }
@@ -544,7 +571,7 @@
       <a href="#story">قصتنا</a>
       <a href="#reviews">آراء العملاء</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-actions">
       <span class="cart-counter" aria-live="polite">🛒 السلة <span class="cart-count">0</span></span>
       <button class="btn" type="button" data-open-order>اطلب الآن</button>
     </div>
