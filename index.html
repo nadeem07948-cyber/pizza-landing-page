@@ -283,12 +283,14 @@
       display: grid;
       place-items: center;
       background: #2b261f;
+      overflow: hidden;
     }
 
     .card-art img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: transform .35s ease;
     }
 
@@ -299,6 +301,7 @@
     .card-body {
       padding: 26px;
       background: var(--surface);
+      text-align: right;
     }
 
     .card-title {
@@ -306,6 +309,7 @@
       justify-content: space-between;
       gap: 12px;
       align-items: start;
+      flex-wrap: wrap;
     }
 
     h3 {
@@ -348,6 +352,8 @@
       cursor: pointer;
       font-family: inherit;
       font-size: 17px;
+      background: #ff6b61;
+      color: #fff;
     }
 
     .story {
@@ -639,7 +645,7 @@
         <div class="grid">
           <article class="card">
             <div class="card-art">
-              <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85" alt="بيتزا مارجرِتا طازجة" loading="lazy">
+              <img src="./pizza-margherita.png" alt="بيتزا مارجرِتا طازجة" loading="lazy">
             </div>
             <div class="card-body">
               <div class="card-title"><h3>مارجرِتا الكلاسيكية</h3><span class="price">3.20 د.أ</span></div>
@@ -651,13 +657,13 @@
 
           <article class="card">
             <div class="card-art">
-              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="بيتزا بيبروني حارة" loading="lazy">
+              <img src="./pizza-chicken.png" alt="بيتزا دجاج حارة" loading="lazy">
             </div>
             <div class="card-body">
-              <div class="card-title"><h3>بيبروني حارة</h3><span class="price">3.80 د.أ</span></div>
-              <p>بيبروني متبل، جبنة موتزاريلا، صلصة خاصة وفلفل أحمر.</p>
-              <div class="tags"><span class="tag">حارة</span><span class="tag">غنية بالجبن</span></div>
-              <button class="btn add-btn" type="button" data-add="بيبروني حارة">أضف إلى السلة</button>
+              <div class="card-title"><h3>بيتزا دجاج حارة</h3><span class="price">4.80 د.أ</span></div>
+              <p>دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.</p>
+              <div class="tags"><span class="tag">حارة</span><span class="tag">غنية بالدجاج</span></div>
+              <button class="btn add-btn" type="button" data-add="بيتزا دجاج حارة">أضف إلى السلة</button>
             </div>
           </article>
 
