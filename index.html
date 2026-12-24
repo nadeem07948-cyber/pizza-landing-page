@@ -457,53 +457,13 @@
     }
 
     .mini .card-art { height: 200px; }
+    .mini .price { margin-bottom: 14px; }
+    .drinks .card-art { height: 260px; }
     .mini .card-body { padding: 18px; }
     .mini h3 { margin-bottom: 2px; font-size: 19px; }
     .mini .price { font-size: 18px; }
-    .mini p { margin: 8px 0 18px; font-size: 15px; line-height: 1.7; }
+    .mini p { margin: -6px 0 18px; font-size: 15px; line-height: 1.7; }
     .mini .order-btn { min-height: 48px; padding-inline: 10px; }
-
-    .more-menu {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-top: 22px;
-    }
-
-    .menu-group {
-      padding: 24px 26px 12px;
-      border: 1px solid #3d342c;
-      border-radius: 26px;
-    }
-
-    .menu-group h3 { color: var(--gold); }
-
-    .menu-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-block: 12px;
-      border-top: 1px solid #332c26;
-    }
-
-    .menu-row div { flex: 1; min-width: 0; }
-    .menu-row strong { display: block; line-height: 1.5; }
-    .menu-row .price { font-size: 16px; }
-
-    .row-order {
-      flex: none;
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--red);
-      border-radius: 50%;
-      color: var(--red);
-    }
-
-    .btn:not(.modal-close):hover { background: #bb3322; }
-    .row-order:hover { background: var(--btn); color: #fff; }
-    .row-order svg { width: 21px; height: 21px; }
 
     .story {
       padding-block: 85px;
@@ -671,8 +631,6 @@
 
     @media (min-width: 821px) and (max-width: 1080px) {
       .nav-links { gap: 16px; font-size: 14px; }
-      .more-menu { gap: 14px; }
-      .menu-group { padding-inline: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -713,7 +671,7 @@
       .visual { min-height: 390px; }
       .orbit { width: 380px; }
       .pizza { width: 350px; }
-      .grid, .more-menu { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
       .mini-grid { grid-template-columns: repeat(2, 1fr); }
       .review-grid { grid-template-columns: 1fr; }
       .story-grid { grid-template-columns: 1fr; gap: 35px; }
@@ -750,6 +708,7 @@
       .mini-grid { gap: 12px; }
       .mini { border-radius: 18px; }
       .mini .card-art { height: 140px; }
+      .drinks .card-art { height: 200px; }
       .mini .card-body { padding: 14px; }
       .mini h3 { font-size: 17px; }
       .mini p { font-size: 13px; }
@@ -907,21 +866,91 @@
           </article>
         </div>
 
-        <div class="more-menu">
-          <div class="menu-group">
-            <h3 data-i18n="starters">مقبلات</h3>
-            <div class="menu-row"><div><strong data-i18n="garlic_name">خبز بالثوم والجبنة</strong><span class="price" data-i18n="garlic_price">1.50 د.أ</span></div><a class="row-order" data-order-item="garlic" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: خبز بالثوم والجبنة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="wedges_name">ودجز بطاطا</strong><span class="price" data-i18n="wedges_price">1.75 د.أ</span></div><a class="row-order" data-order-item="wedges" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: ودجز بطاطا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="wings_name">أجنحة دجاج</strong><span class="price" data-i18n="wings_price">2.75 د.أ</span></div><a class="row-order" data-order-item="wings" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: أجنحة دجاج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="salad_name">سلطة إيطالية</strong><span class="price" data-i18n="salad_price">1.80 د.أ</span></div><a class="row-order" data-order-item="salad" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: سلطة إيطالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-          </div>
-          <div class="menu-group">
-            <h3 data-i18n="drinks">مشروبات</h3>
-            <div class="menu-row"><div><strong data-i18n="lemonade_name">ليمون ونعناع</strong><span class="price" data-i18n="lemonade_price">1.50 د.أ</span></div><a class="row-order" data-order-item="lemonade" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: ليمون ونعناع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="orange_name">عصير برتقال</strong><span class="price" data-i18n="orange_price">1.50 د.أ</span></div><a class="row-order" data-order-item="orange" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: عصير برتقال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="soda_name">مشروب غازي</strong><span class="price" data-i18n="soda_price">0.50 د.أ</span></div><a class="row-order" data-order-item="soda" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: مشروب غازي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-            <div class="menu-row"><div><strong data-i18n="water_name">ماء</strong><span class="price" data-i18n="water_price">0.35 د.أ</span></div><a class="row-order" data-order-item="water" href="https://wa.me/962796959724" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب: ماء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.100A8 8 0 1 1 20 11.500Z"/><path d="M12 8.500v6M9 11.500h6"/></svg></a></div>
-          </div>
+        <h3 class="more-title" data-i18n="starters">مقبلات</h3>
+        <div class="mini-grid">
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1.1; transform-origin: 50% 45%; object-position: 50% 50%" src="https://images.pexels.com/photos/9951852/pexels-photo-9951852.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="garlic_name" alt="خبز بالثوم والجبنة" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="garlic_name">خبز بالثوم والجبنة</h3>
+              <span class="price" data-i18n="garlic_price">1.50 د.أ</span>
+              <a class="btn order-btn" data-order-item="garlic" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1.35; transform-origin: 50% 50%; object-position: 50% 50%" src="https://images.pexels.com/photos/34722097/pexels-photo-34722097.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="wedges_name" alt="ودجز بطاطا" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="wedges_name">ودجز بطاطا</h3>
+              <span class="price" data-i18n="wedges_price">1.75 د.أ</span>
+              <a class="btn order-btn" data-order-item="wedges" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1; transform-origin: 50% 50%; object-position: 50% 55%" src="https://images.pexels.com/photos/27562875/pexels-photo-27562875.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="wings_name" alt="أجنحة دجاج" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="wings_name">أجنحة دجاج</h3>
+              <span class="price" data-i18n="wings_price">2.75 د.أ</span>
+              <a class="btn order-btn" data-order-item="wings" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1.5; transform-origin: 55% 45%; object-position: 50% 50%" src="https://images.pexels.com/photos/11485200/pexels-photo-11485200.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="salad_name" alt="سلطة إيطالية" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="salad_name">سلطة إيطالية</h3>
+              <span class="price" data-i18n="salad_price">1.80 د.أ</span>
+              <a class="btn order-btn" data-order-item="salad" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="more-title" data-i18n="drinks">مشروبات</h3>
+        <div class="mini-grid drinks">
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1; transform-origin: 50% 50%; object-position: 50% 70%" src="https://images.pexels.com/photos/4134388/pexels-photo-4134388.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="lemonade_name" alt="ليمون ونعناع" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="lemonade_name">ليمون ونعناع</h3>
+              <span class="price" data-i18n="lemonade_price">1.50 د.أ</span>
+              <a class="btn order-btn" data-order-item="lemonade" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1; transform-origin: 50% 50%; object-position: 50% 48%" src="https://images.pexels.com/photos/30900665/pexels-photo-30900665.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="orange_name" alt="عصير برتقال" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="orange_name">عصير برتقال</h3>
+              <span class="price" data-i18n="orange_price">1.50 د.أ</span>
+              <a class="btn order-btn" data-order-item="orange" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1; transform-origin: 50% 50%; object-position: 50% 72%" src="https://images.pexels.com/photos/8880727/pexels-photo-8880727.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="soda_name" alt="مشروب غازي" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="soda_name">مشروب غازي</h3>
+              <span class="price" data-i18n="soda_price">0.50 د.أ</span>
+              <a class="btn order-btn" data-order-item="soda" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
+          <article class="card mini">
+            <div class="card-art">
+              <img style="--zoom: 1; transform-origin: 50% 50%; object-position: 62% 50%" src="https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="water_name" alt="ماء" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 data-i18n="water_name">ماء</h3>
+              <span class="price" data-i18n="water_price">0.35 د.أ</span>
+              <a class="btn order-btn" data-order-item="water" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
