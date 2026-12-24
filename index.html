@@ -20,7 +20,7 @@
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 145px;
+      scroll-padding-top: 0;
     }
     body {
       margin: 0;
@@ -98,7 +98,26 @@
       background: var(--red);
       color: #fff;
       font-weight: 800;
+      border: 0;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
     }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #4a4037;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
     .presentation-bar {
       display: flex;
@@ -119,12 +138,6 @@
       color: #ffd37a;
       font-weight: 800;
     }
-
-    section[id] {
-      scroll-margin-top: 145px;
-    }
-
-
 
     .hero {
       min-height: 620px;
@@ -200,8 +213,9 @@
 
     .orbit {
       position: absolute;
-      width: 430px;
-      height: 430px;
+      width: 500px;
+      height: 500px;
+      max-width: 100%;
       border-radius: 50%;
       background: #4a3525;
     }
@@ -210,7 +224,11 @@
       position: relative;
       z-index: 2;
       width: min(100%, 470px);
-      filter: drop-shadow(0 24px 22px rgba(91,51,24,.22));
+      aspect-ratio: 1;
+      border: 10px solid #2b211a;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 24px 50px rgba(0,0,0,.45);
     }
 
     .badge {
@@ -263,6 +281,8 @@
     }
 
     .card {
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
       border: 1px solid #3d342c;
       border-radius: 26px;
@@ -291,9 +311,12 @@
     }
 
     .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       padding: 26px;
       background: var(--surface);
-      text-align: right;
+      text-align: start;
     }
 
     .card-title {
@@ -335,17 +358,51 @@
       font-size: 13px;
     }
 
-    .add-btn {
-      width: 100%;
-      min-height: 58px;
-      margin-top: 24px;
-      border: 0;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
+    .tags { margin-bottom: 24px; }
+    .order-btn { width: 100%; min-height: 54px; margin-top: auto; }
+
+    .sample-note {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .offer {
+      padding-block: 85px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .offer-intro {
+      max-width: 620px;
+      margin: 0 auto 34px;
+      color: var(--muted);
       font-size: 17px;
-      background: #ff6b61;
-      color: #fff;
+      line-height: 1.9;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
+      text-align: start;
+    }
+
+    .offer-item {
+      padding: 22px;
+      border: 1px solid #3d342c;
+      border-radius: 18px;
+      background: var(--cream);
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .offer-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold);
+      font-size: 18px;
     }
 
     .story {
@@ -504,10 +561,30 @@
 
 
 
+    @media (max-width: 360px) {
+      .nav .logo-mark { display: none; }
+    }
+
     @media (max-width: 820px) {
-      html { scroll-padding-top: 165px; }
-      section[id] { scroll-margin-top: 165px; }
-      .nav-links { display: none; }
+      .nav { position: relative; z-index: 10; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 20px;
+        border: 1px solid #4a4037;
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 24px 50px rgba(0,0,0,.5);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 4px; color: var(--ink); }
+      .nav-links a + a { border-top: 1px solid #3d342c; }
+      .offer-grid { grid-template-columns: repeat(2, 1fr); }
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
@@ -515,7 +592,8 @@
       .hero-copy { margin-inline: auto; }
       .actions, .trust { justify-content: center; }
       .visual { min-height: 390px; }
-      .orbit { width: 340px; height: 340px; }
+      .orbit { width: 380px; height: 380px; }
+      .pizza { width: 350px; }
       .grid { grid-template-columns: 1fr; }
       .review-grid { grid-template-columns: 1fr; }
       .story-grid { grid-template-columns: 1fr; gap: 35px; }
@@ -526,8 +604,6 @@
 
     @media (max-width: 500px) {
       .container { width: min(100% - 28px, 1180px); }
-      html { scroll-padding-top: 190px; }
-      section[id] { scroll-margin-top: 190px; }
       .presentation-bar {
         gap: 4px 8px;
         padding: 7px 10px;
@@ -537,18 +613,18 @@
       .nav {
         min-height: 0;
         padding-block: 12px;
-        flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px;
       }
-      .nav-actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .nav .btn { padding-inline: 14px; font-size: 14px; }
+      .logo { gap: 7px; font-size: 19px; white-space: nowrap; }
+      .nav .logo-mark { width: 36px; height: 36px; font-size: 20px; }
+      .nav-actions { gap: 7px; }
+      .lang-toggle, .menu-toggle { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+      .nav .btn { min-height: 44px; padding-inline: 13px; font-size: 14px; white-space: nowrap; }
+      .offer-grid { grid-template-columns: 1fr; }
       h1 { font-size: 43px; }
       .trust { gap: 14px; }
-      .orbit { width: 280px; height: 280px; }
-      .pizza { width: 310px; }
+      .orbit { width: 325px; height: 325px; }
+      .pizza { width: min(100%, 300px); }
       .story-list { grid-template-columns: 1fr; }
       .modal-actions .btn { width: 100%; }
     }
@@ -557,7 +633,7 @@
 <body>
   <div class="presentation-bar">
     <span data-i18n="presentation">نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك</span>
-    <a data-i18n="presentation_contact" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85" target="_blank" rel="noopener">تواصل معي عبر واتساب ←</a>
+    <a data-contact data-i18n="presentation_contact" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%B9%D9%85" target="_blank" rel="noopener">تواصل معي عبر واتساب ←</a>
   </div>
 
   <header class="container nav">
@@ -565,7 +641,7 @@
       <span class="logo-mark">🍕</span>
       <span data-i18n="brand">بيتزا فِرْن</span>
     </a>
-    <nav class="nav-links" aria-label="التنقل الرئيسي">
+    <nav class="nav-links" id="nav-links" aria-label="التنقل الرئيسي">
       <a data-i18n="nav_home" href="#home">الرئيسية</a>
       <a data-i18n="nav_menu" href="#menu">قائمة الطعام</a>
       <a data-i18n="nav_story" href="#story">قصتنا</a>
@@ -574,6 +650,7 @@
     <div class="nav-actions">
       <button class="lang-toggle" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">EN</button>
       <button class="btn" type="button" data-open-order data-i18n="order_now">اطلب الآن</button>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
 
@@ -591,37 +668,15 @@
           <a class="text-link" data-i18n="our_story" href="#story">تعرف على قصتنا ←</a>
         </div>
         <div class="trust">
-          <div><strong>4.9</strong><span data-i18n="rating">تقييم العملاء</span></div>
+          <div><strong>4.9</strong><span data-i18n="rating">تقييم العملاء (مثال)</span></div>
           <div><strong data-i18n="prep_time">25 دقيقة</strong><span data-i18n="prep_label">وقت التحضير</span></div>
           <div><strong>100%</strong><span data-i18n="fresh_ingredients">مكونات طازجة</span></div>
         </div>
       </div>
 
-      <div class="visual" aria-label="بيتزا طازجة مع الريحان">
+      <div class="visual">
         <div class="orbit"></div>
-        <svg class="pizza" viewBox="0 0 500 500" role="img" aria-label="بيتزا مارجرِتا">
-          <circle cx="250" cy="250" r="205" fill="#d99a43"/>
-          <circle cx="250" cy="250" r="185" fill="#f7c565"/>
-          <circle cx="250" cy="250" r="166" fill="#ef6045"/>
-          <circle cx="250" cy="250" r="150" fill="#f8d98a"/>
-          <g fill="#fff0c7" stroke="#ddbd73" stroke-width="3">
-            <circle cx="187" cy="164" r="41"/><circle cx="320" cy="190" r="45"/>
-            <circle cx="242" cy="285" r="47"/><circle cx="344" cy="326" r="38"/>
-            <circle cx="137" cy="307" r="36"/>
-          </g>
-          <g fill="#4f7e48">
-            <ellipse cx="205" cy="167" rx="28" ry="12" transform="rotate(-28 205 167)"/>
-            <ellipse cx="325" cy="187" rx="29" ry="13" transform="rotate(22 325 187)"/>
-            <ellipse cx="242" cy="287" rx="31" ry="14" transform="rotate(-12 242 287)"/>
-            <ellipse cx="345" cy="327" rx="27" ry="12" transform="rotate(38 345 327)"/>
-            <ellipse cx="138" cy="304" rx="25" ry="11" transform="rotate(-34 138 304)"/>
-          </g>
-          <g fill="#c9402f">
-            <circle cx="246" cy="145" r="13"/><circle cx="156" cy="230" r="12"/>
-            <circle cx="300" cy="251" r="14"/><circle cx="206" cy="359" r="12"/>
-            <circle cx="370" cy="255" r="11"/>
-          </g>
-        </svg>
+        <img class="pizza" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=85" alt="بيتزا مارجرِتا" fetchpriority="high">
         <div class="badge"><span data-i18n="today_only">اليوم فقط</span> <span data-i18n="discount">خصم 20%</span></div>
       </div>
     </section>
@@ -645,6 +700,7 @@
               <div class="card-title"><h3 data-i18n="margherita_name">مارجرِتا الكلاسيكية</h3><span class="price" data-i18n="margherita_price">3.20 د.أ</span></div>
               <p data-i18n="margherita_desc">صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.</p>
               <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="most_ordered">الأكثر طلباً</span></div>
+              <a class="btn order-btn" data-order-item="margherita" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
             </div>
           </article>
 
@@ -656,17 +712,19 @@
               <div class="card-title"><h3 data-i18n="chicken_name">بيتزا دجاج حارة</h3><span class="price" data-i18n="chicken_price">4.80 د.أ</span></div>
               <p data-i18n="chicken_desc">دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.</p>
               <div class="tags"><span class="tag" data-i18n="spicy">حارة</span><span class="tag" data-i18n="chicken_rich">غنية بالدجاج</span></div>
+              <a class="btn order-btn" data-order-item="chicken" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
             </div>
           </article>
 
           <article class="card">
             <div class="card-art">
-              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="بيتزا خضار طازجة" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="بيتزا أجبان ذهبية" loading="lazy">
             </div>
             <div class="card-body">
-              <div class="card-title"><h3 data-i18n="veg_name">حديقة الخضار</h3><span class="price" data-i18n="veg_price">3.50 د.أ</span></div>
-              <p data-i18n="veg_desc">فلفل ملون، زيتون، فطر، بصل أحمر وجبنة فيتا.</p>
-              <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="light">خفيفة</span></div>
+              <div class="card-title"><h3 data-i18n="veg_name">بيتزا الأجبان</h3><span class="price" data-i18n="veg_price">3.50 د.أ</span></div>
+              <p data-i18n="veg_desc">موتزاريلا وجبنة فيتا مخبوزتان حتى اللون الذهبي، مع صلصة طماطم.</p>
+              <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="light">غنية بالجبن</span></div>
+              <a class="btn order-btn" data-order-item="veg" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
             </div>
           </article>
         </div>
@@ -693,6 +751,7 @@
       <div class="reviews-head">
         <div class="kicker" data-i18n="customer_reviews">آراء عملائنا</div>
         <h2 data-i18n="reviews_title">يقولون عنّا</h2>
+        <p class="sample-note" data-i18n="sample_note">آراء توضيحية ضمن النموذج، تُستبدل بآراء زبائن مطعمك.</p>
       </div>
       <div class="review-grid">
         <article class="review-card">
@@ -707,9 +766,24 @@
         </article>
         <article class="review-card">
           <div class="stars">★★★★★</div>
-          <p data-i18n="review_3">“خيارات الخضار طازجة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”</p>
+          <p data-i18n="review_3">“بيتزا الأجبان لذيذة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”</p>
           <strong data-i18n="reviewer_3">ليان يوسف</strong><span data-i18n="role_3">عميلة جديدة</span>
         </article>
+      </div>
+    </section>
+
+    <section class="offer" id="offer">
+      <div class="container">
+        <div class="kicker" data-i18n="offer_kicker">لأصحاب المطاعم</div>
+        <h2 data-i18n="offer_title">هل تريد موقعاً مثل هذا لمطعمك؟</h2>
+        <p class="offer-intro" data-i18n="offer_intro">هذا نموذج أصمم مثله لمطعمك. راسلني لأعطيك السعر ومدة التنفيذ حسب احتياجك.</p>
+        <div class="offer-grid">
+          <div class="offer-item"><strong data-i18n="offer_1_title">طلبات مباشرة على واتساب</strong><span data-i18n="offer_1_copy">الزبون يضغط على الصنف، وتصلك رسالة فيها اسمه وسعره.</span></div>
+          <div class="offer-item"><strong data-i18n="offer_2_title">عربي وإنجليزي</strong><span data-i18n="offer_2_copy">زر واحد يبدّل لغة الموقع كاملاً.</span></div>
+          <div class="offer-item"><strong data-i18n="offer_3_title">مناسب للموبايل</strong><span data-i18n="offer_3_copy">تصميم واضح وسهل على شاشة الهاتف.</span></div>
+          <div class="offer-item"><strong data-i18n="offer_4_title">بهوية مطعمك</strong><span data-i18n="offer_4_copy">اسمك وألوانك وصورك وقائمة طعامك.</span></div>
+        </div>
+        <a class="btn" data-contact data-i18n="offer_cta" href="https://wa.me/962796959724" target="_blank" rel="noopener">راسلني عبر واتساب</a>
       </div>
     </section>
   </main>
@@ -725,11 +799,11 @@
         <a data-i18n="nav_menu" href="#menu">قائمة الطعام</a>
         <a data-i18n="nav_story" href="#story">قصتنا</a>
         <a data-i18n="nav_reviews" href="#reviews">آراء العملاء</a>
-        <a data-i18n="map_link" href="https://maps.google.com/?q=Amman" target="_blank" rel="noopener">عرض موقعنا على الخريطة</a>
+        <a data-i18n="map_link" href="https://maps.google.com/?q=Amman" target="_blank" rel="noopener">موقع المطعم على الخريطة (مثال)</a>
       </div>
       <div class="footer-links">
         <strong data-i18n="contact_us">تواصل معنا</strong>
-        <a href="tel:+962796959724">+962 79 695 9724</a>
+        <a href="tel:+962796959724"><bdi dir="ltr">+962 79 695 9724</bdi></a>
         <a data-i18n="whatsapp" href="https://wa.me/962796959724" target="_blank" rel="noopener">واتساب</a>
       </div>
     </div>
@@ -758,7 +832,7 @@
         hero_title: 'بيتزا بحبّ <span>إيطالي</span> ونكهة عربية',
         hero_copy: 'عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية. نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.',
         explore_menu: 'استكشف القائمة', our_story: 'تعرف على قصتنا ←',
-        rating: 'تقييم العملاء', prep_time: '25 دقيقة', prep_label: 'وقت التحضير', fresh_ingredients: 'مكونات طازجة',
+        rating: 'تقييم العملاء (مثال)', prep_time: '25 دقيقة', prep_label: 'وقت التحضير', fresh_ingredients: 'مكونات طازجة',
         today_only: 'اليوم فقط', discount: 'خصم 20%',
         favorite_choices: 'اختياراتنا المفضلة', menu_title: 'بيتزا تحبها من النظرة الأولى',
         menu_intro: 'وصفات مميزة تجمع بين المذاق الكلاسيكي والإبداع، محضرة بعجينة يومية ومكونات طازجة.',
@@ -766,9 +840,9 @@
         margherita_desc: 'صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.',
         chicken_name: 'بيتزا دجاج حارة', chicken_price: '4.80 د.أ',
         chicken_desc: 'دجاج متبل، صلصة طماطم، جبنة موتزاريلا، بصل أحمر وخضار طازجة.',
-        veg_name: 'حديقة الخضار', veg_price: '3.50 د.أ',
-        veg_desc: 'فلفل ملون، زيتون، فطر، بصل أحمر وجبنة فيتا.',
-        vegetarian: 'نباتية', most_ordered: 'الأكثر طلباً', spicy: 'حارة', chicken_rich: 'غنية بالدجاج', light: 'خفيفة',
+        veg_name: 'بيتزا الأجبان', veg_price: '3.50 د.أ',
+        veg_desc: 'موتزاريلا وجبنة فيتا مخبوزتان حتى اللون الذهبي، مع صلصة طماطم.',
+        vegetarian: 'نباتية', most_ordered: 'الأكثر طلباً', spicy: 'حارة', chicken_rich: 'غنية بالدجاج', light: 'غنية بالجبن',
         add_to_cart: 'أضف إلى السلة',
         from_oven: 'من قلب الفرن', story_title: 'سرّنا بسيط: مكونات جيدة ووقت كافٍ',
         story_copy: 'نترك عجينتنا تتخمر ببطء لمدة 48 ساعة، لأن النكهة لا تُستعجل. كل بيتزا تُحضّر عند طلبك، وتُخبز في فرن حجري بدرجة حرارة عالية.',
@@ -781,27 +855,44 @@
         reviewer_1: 'سارة أحمد', role_1: 'عميلة مميزة',
         review_2: '“البيتزا حارة ومتوازنة، والوصول كان سريعاً والبيتزا لا تزال ساخنة.”',
         reviewer_2: 'محمد خالد', role_2: 'عميل دائم',
-        review_3: '“خيارات الخضار طازجة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”',
+        review_3: '“بيتزا الأجبان لذيذة جداً، والتعامل راقٍ. تجربة تستحق التكرار.”',
         reviewer_3: 'ليان يوسف', role_3: 'عميلة جديدة',
         footer_hours: 'مُخبوزة بحب، تُقدَّم ساخنة — كل يوم من 2 ظهرًا حتى 11 مساءً.',
-        quick_links: 'روابط سريعة', map_link: 'عرض موقعنا على الخريطة', contact_us: 'تواصل معنا', whatsapp: 'واتساب',
+        quick_links: 'روابط سريعة', map_link: 'موقع المطعم على الخريطة (مثال)', contact_us: 'تواصل معنا', whatsapp: 'واتساب',
         order_title: 'طلب سريع عبر واتساب', order_summary: 'اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.',
         send_order: 'إرسال الطلب عبر واتساب', back_to_site: 'العودة للموقع',
         order_selected: 'اختياراتك', send_prompt: 'اضغط للإرسال عبر واتساب.',
-        generic_order: 'مرحباً، أود طلب بيتزا من موقع بيتزا فِرْن',
-        item_order: 'مرحباً، أود طلب'
+        generic_order: 'طلب تجريبي 🍕\nمرحباً، أود طلب بيتزا من موقع بيتزا فِرْن',
+        item_order: 'طلب تجريبي 🍕\nمرحباً، أود طلب',
+        offer_kicker: 'لأصحاب المطاعم',
+        offer_title: 'هل تريد موقعاً مثل هذا لمطعمك؟',
+        offer_intro: 'هذا نموذج أصمم مثله لمطعمك. راسلني لأعطيك السعر ومدة التنفيذ حسب احتياجك.',
+        offer_cta: 'راسلني عبر واتساب',
+        offer_1_title: 'طلبات مباشرة على واتساب',
+        offer_1_copy: 'الزبون يضغط على الصنف، وتصلك رسالة فيها اسمه وسعره.',
+        offer_2_title: 'عربي وإنجليزي',
+        offer_2_copy: 'زر واحد يبدّل لغة الموقع كاملاً.',
+        offer_3_title: 'مناسب للموبايل',
+        offer_3_copy: 'تصميم واضح وسهل على شاشة الهاتف.',
+        offer_4_title: 'بهوية مطعمك',
+        offer_4_copy: 'اسمك وألوانك وصورك وقائمة طعامك.',
+        order_item: 'اطلب عبر واتساب',
+        sample_note: 'آراء توضيحية ضمن النموذج، تُستبدل بآراء زبائن مطعمك.',
+        contact_message: 'مرحباً، أريد التواصل معك حول تصميم موقع لمطعمي',
+        menu_open: 'فتح القائمة',
+        menu_close: 'إغلاق القائمة'
       },
       en: {
         brand: 'Pizza Furn',
         presentation: 'Demo design — fully customizable for your restaurant brand',
-        presentation_contact: 'Contact me on WhatsApp ←',
+        presentation_contact: 'Contact me on WhatsApp →',
         nav_home: 'Home', nav_menu: 'Menu', nav_story: 'Our Story', nav_reviews: 'Reviews',
         cart: 'Cart', cart_title: 'Your Cart', cart_empty: 'Your cart is empty.', remove: 'Remove', order_now: 'Order Now',
         fresh_daily: '🔥 Freshly baked every day',
         hero_title: 'Pizza with <span>Italian</span> love and Arabic flavor',
         hero_copy: '48-hour fermented dough, fresh tomatoes, premium cheese, and carefully selected ingredients. Baked in a stone oven and served hot and crisp.',
-        explore_menu: 'Explore Menu', our_story: 'Discover our story ←',
-        rating: 'Customer rating', prep_time: '25 minutes', prep_label: 'Preparation time', fresh_ingredients: 'Fresh ingredients',
+        explore_menu: 'Explore Menu', our_story: 'Discover our story →',
+        rating: 'Customer rating (sample)', prep_time: '25 minutes', prep_label: 'Preparation time', fresh_ingredients: 'Fresh ingredients',
         today_only: 'Today only', discount: '20% off',
         favorite_choices: 'Our favorites', menu_title: 'Pizza you will love at first sight',
         menu_intro: 'Distinctive recipes blending classic flavor with creativity, made with daily dough and fresh ingredients.',
@@ -809,9 +900,9 @@
         margherita_desc: 'Tomato sauce, mozzarella, fresh basil, and extra virgin olive oil.',
         chicken_name: 'Spicy Chicken Pizza', chicken_price: '4.80 JOD',
         chicken_desc: 'Seasoned chicken, tomato sauce, mozzarella, red onion, and fresh vegetables.',
-        veg_name: 'Garden Vegetables', veg_price: '3.50 JOD',
-        veg_desc: 'Colorful peppers, olives, mushrooms, red onion, and feta cheese.',
-        vegetarian: 'Vegetarian', most_ordered: 'Most ordered', spicy: 'Spicy', chicken_rich: 'Chicken rich', light: 'Light',
+        veg_name: 'Cheese Lovers', veg_price: '3.50 JOD',
+        veg_desc: 'Mozzarella and feta baked until golden, with tomato sauce.',
+        vegetarian: 'Vegetarian', most_ordered: 'Most ordered', spicy: 'Spicy', chicken_rich: 'Chicken rich', light: 'Extra cheesy',
         add_to_cart: 'Add to Cart',
         from_oven: 'From the oven', story_title: 'Our secret is simple: good ingredients and enough time',
         story_copy: 'We let our dough ferment slowly for 48 hours because flavor cannot be rushed. Every pizza is prepared to order and baked in a hot stone oven.',
@@ -824,15 +915,32 @@
         reviewer_1: 'Sarah Ahmed', role_1: 'Featured customer',
         review_2: '“The pizza is spicy and well balanced, and it arrived quickly while still hot.”',
         reviewer_2: 'Mohammad Khalid', role_2: 'Regular customer',
-        review_3: '“The vegetable options are very fresh and the service is excellent. Worth repeating.”',
+        review_3: '“The cheese pizza is delicious and the service is excellent. Worth repeating.”',
         reviewer_3: 'Layan Youssef', role_3: 'New customer',
         footer_hours: 'Made with love, served hot — every day from 2 PM to 11 PM.',
-        quick_links: 'Quick links', map_link: 'View our location on the map', contact_us: 'Contact us', whatsapp: 'WhatsApp',
+        quick_links: 'Quick links', map_link: 'Restaurant location (sample)', contact_us: 'Contact us', whatsapp: 'WhatsApp',
         order_title: 'Quick WhatsApp Order', order_summary: 'Choose an item from the menu or send a general order to Pizza Furn.',
         send_order: 'Send Order on WhatsApp', back_to_site: 'Back to site',
         order_selected: 'Your choices', send_prompt: 'Tap to send on WhatsApp.',
-        generic_order: 'Hello, I would like to order a pizza from Pizza Furn',
-        item_order: 'Hello, I would like to order'
+        generic_order: 'Demo order 🍕\nHello, I would like to order a pizza from Pizza Furn',
+        item_order: 'Demo order 🍕\nHello, I would like to order',
+        offer_kicker: 'For restaurant owners',
+        offer_title: 'Want a site like this for your restaurant?',
+        offer_intro: 'This is a sample of what I can design for you. Message me for a price and timeline based on what you need.',
+        offer_cta: 'Message me on WhatsApp',
+        offer_1_title: 'Orders straight to WhatsApp',
+        offer_1_copy: 'Customers tap a dish and you get a message with its name and price.',
+        offer_2_title: 'Arabic and English',
+        offer_2_copy: 'One button switches the whole site.',
+        offer_3_title: 'Made for mobile',
+        offer_3_copy: 'Clear and easy to use on a phone screen.',
+        offer_4_title: 'Your own brand',
+        offer_4_copy: 'Your name, colors, photos and menu.',
+        order_item: 'Order on WhatsApp',
+        sample_note: 'Sample reviews for this demo, to be replaced with your own customers’ reviews.',
+        contact_message: 'Hello, I would like to talk to you about a website for my restaurant',
+        menu_open: 'Open menu',
+        menu_close: 'Close menu'
       }
     };
 
@@ -840,6 +948,9 @@
     const orderSummary = document.querySelector('#order-summary');
     const whatsappOrder = document.querySelector('#whatsapp-order');
     const langToggle = document.querySelector('[data-lang-toggle]');
+    const navLinks = document.querySelector('#nav-links');
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+    const waLink = text => `https://wa.me/962796959724?text=${encodeURIComponent(text)}`;
     let currentLang = localStorage.getItem('pizza-lang') || 'ar';
     let selectedItems = [];
 
@@ -853,6 +964,24 @@
       const itemText = selectedItems.map(item => item[currentLang]).join(currentLang === 'ar' ? '، ' : ', ');
       orderSummary.textContent = `${t.order_selected}: ${itemText}. ${t.send_prompt}`;
       whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(`${t.item_order} ${itemText} ${currentLang === 'ar' ? 'من موقع بيتزا فِرْن' : 'from Pizza Furn'}`)}`;
+    }
+
+    function updateLinks() {
+      const t = translations[currentLang];
+      document.querySelectorAll('[data-order-item]').forEach(link => {
+        const item = link.dataset.orderItem;
+        link.href = waLink(`${t.item_order} ${t[`${item}_name`]} (${t[`${item}_price`]})`);
+        link.setAttribute('aria-label', `${t.order_item}: ${t[`${item}_name`]}`);
+      });
+      document.querySelectorAll('[data-contact]').forEach(link => { link.href = waLink(t.contact_message); });
+    }
+
+    function setMenu(open) {
+      const t = translations[currentLang];
+      navLinks.classList.toggle('open', open);
+      menuToggle.textContent = open ? '✕' : '☰';
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.setAttribute('aria-label', open ? t.menu_close : t.menu_open);
     }
 
     function applyLanguage(lang) {
@@ -872,6 +1001,8 @@
       document.querySelector('.nav-links').setAttribute('aria-label', lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
       localStorage.setItem('pizza-lang', lang);
       updateOrderSummary();
+      updateLinks();
+      setMenu(false);
     }
 
     function openOrderModal() {
@@ -884,6 +1015,11 @@
     }
 
     langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav')) setMenu(false);
+    });
     document.querySelectorAll('[data-open-order]').forEach(button => button.addEventListener('click', openOrderModal));
     document.querySelector('[data-close-order]').addEventListener('click', closeOrderModal);
     orderModal.addEventListener('click', event => {
@@ -892,6 +1028,7 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         closeOrderModal();
+        setMenu(false);
       }
     });
 
