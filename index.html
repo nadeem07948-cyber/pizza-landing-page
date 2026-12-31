@@ -399,7 +399,75 @@
     }
 
     .tags { margin-bottom: 24px; }
-    .order-btn { width: 100%; min-height: 54px; margin-top: auto; }
+    .cart-slot { margin-top: auto; }
+    .order-btn { width: 100%; min-height: 54px; }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 54px;
+      padding: 4px;
+      border: 1px solid var(--btn);
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .stepper button {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--btn);
+      color: #fff;
+      font-family: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .stepper span { min-width: 28px; text-align: center; }
+
+    .cart-list { margin: 16px 0 0; padding: 0; list-style: none; }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #3d342c;
+    }
+
+    .cart-row strong { display: block; }
+    .cart-row small { color: var(--red); font-size: 15px; font-weight: 800; }
+    .cart-row .stepper { flex: none; min-height: 0; padding: 3px; gap: 4px; }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .cart-clear {
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 15px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    [hidden] { display: none !important; }
+
+    .offer-terms { margin: 0 0 24px; color: var(--gold); font-size: 20px; font-weight: 800; }
+    .offer-by { margin: 18px 0 0; color: var(--muted); font-weight: 700; }
 
     .sample-note {
       margin: 6px 0 0;
@@ -464,7 +532,8 @@
     .mini h3 { margin-bottom: 2px; font-size: 19px; }
     .mini .price { font-size: 18px; }
     .mini p { margin: -6px 0 18px; font-size: 15px; line-height: 1.7; }
-    .mini .order-btn { min-height: 48px; padding-inline: 10px; }
+    .mini .order-btn { min-height: 52px; padding-inline: 8px; }
+    .mini .stepper { min-height: 52px; padding: 3px; }
 
     .story {
       padding-block: 85px;
@@ -591,8 +660,6 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
       z-index: 20;
       display: none;
       place-items: center;
@@ -604,6 +671,8 @@
 
     .modal {
       width: min(520px, 100%);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
       padding: 28px;
       border-radius: 22px;
       background: var(--surface);
@@ -699,6 +768,7 @@
       .nav .logo-mark { width: 36px; height: 36px; font-size: 20px; }
       .nav-actions { gap: 7px; }
       .lang-toggle, .menu-toggle { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+      .mini .order-btn { font-size: 14px; }
       .nav .btn { min-height: 44px; padding-inline: 13px; font-size: 14px; white-space: nowrap; }
       .offer-grid { grid-template-columns: 1fr; }
       h1 { font-size: clamp(33px, 10vw, 42px); }
@@ -738,7 +808,7 @@
     </nav>
     <div class="nav-actions">
       <button class="lang-toggle" type="button" data-lang-toggle aria-label="التبديل إلى الإنجليزية">EN</button>
-      <button class="btn" type="button" data-open-order data-i18n="order_now">اطلب الآن</button>
+      <button class="btn" type="button" data-open-order>اطلب الآن</button>
       <button class="menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="فتح القائمة">☰</button>
     </div>
   </header>
@@ -790,7 +860,7 @@
               <div class="card-title"><h3 data-i18n="margherita_name">مارجرِتا الكلاسيكية</h3><span class="price" data-i18n="margherita_price">3.20 د.أ</span></div>
               <p data-i18n="margherita_desc">صلصة طماطم، موتزاريلا، ريحان طازج وزيت زيتون بكر.</p>
               <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="most_ordered">الأكثر طلباً</span></div>
-              <a class="btn order-btn" data-order-item="margherita" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+              <div class="cart-slot" data-cart-item="margherita"></div>
             </div>
           </article>
 
@@ -802,7 +872,7 @@
               <div class="card-title"><h3 data-i18n="chicken_name">بيتزا دجاج حارة</h3><span class="price" data-i18n="chicken_price">4.80 د.أ</span></div>
               <p data-i18n="chicken_desc">دجاج متبل، أناناس، موتزاريلا، بصل أحمر، كزبرة وصلصة حارة.</p>
               <div class="tags"><span class="tag" data-i18n="spicy">حارة</span><span class="tag" data-i18n="chicken_rich">غنية بالدجاج</span></div>
-              <a class="btn order-btn" data-order-item="chicken" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+              <div class="cart-slot" data-cart-item="chicken"></div>
             </div>
           </article>
 
@@ -814,7 +884,7 @@
               <div class="card-title"><h3 data-i18n="veg_name">بيتزا الأجبان</h3><span class="price" data-i18n="veg_price">3.50 د.أ</span></div>
               <p data-i18n="veg_desc">موتزاريلا وجبنة فيتا مخبوزتان حتى اللون الذهبي، مع صلصة طماطم.</p>
               <div class="tags"><span class="tag" data-i18n="vegetarian">نباتية</span><span class="tag" data-i18n="light">غنية بالجبن</span></div>
-              <a class="btn order-btn" data-order-item="veg" data-i18n="order_item" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+              <div class="cart-slot" data-cart-item="veg"></div>
             </div>
           </article>
         </div>
@@ -829,7 +899,7 @@
               <h3 data-i18n="garden_name">حديقة الخضار</h3>
               <span class="price" data-i18n="garden_price">3.50 د.أ</span>
               <p data-i18n="garden_desc">فلفل ملون، زيتون أخضر، بصل أحمر وموتزاريلا.</p>
-              <a class="btn order-btn" data-order-item="garden" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="garden"></div>
             </div>
           </article>
           <article class="card mini">
@@ -840,7 +910,7 @@
               <h3 data-i18n="pepperoni_name">بيبروني</h3>
               <span class="price" data-i18n="pepperoni_price">4.20 د.أ</span>
               <p data-i18n="pepperoni_desc">بيبروني بقري، موتزاريلا وأوريغانو.</p>
-              <a class="btn order-btn" data-order-item="pepperoni" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="pepperoni"></div>
             </div>
           </article>
           <article class="card mini">
@@ -851,7 +921,7 @@
               <h3 data-i18n="mushroom_name">فطر وكريمة</h3>
               <span class="price" data-i18n="mushroom_price">3.90 د.أ</span>
               <p data-i18n="mushroom_desc">فطر طازج، صلصة كريمة وموتزاريلا.</p>
-              <a class="btn order-btn" data-order-item="mushroom" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="mushroom"></div>
             </div>
           </article>
           <article class="card mini">
@@ -862,7 +932,7 @@
               <h3 data-i18n="beef_name">لحمة وبصل</h3>
               <span class="price" data-i18n="beef_price">4.50 د.أ</span>
               <p data-i18n="beef_desc">لحم بقري مفتت، بصل وموتزاريلا.</p>
-              <a class="btn order-btn" data-order-item="beef" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="beef"></div>
             </div>
           </article>
         </div>
@@ -876,17 +946,17 @@
             <div class="card-body">
               <h3 data-i18n="garlic_name">خبز بالثوم والجبنة</h3>
               <span class="price" data-i18n="garlic_price">1.50 د.أ</span>
-              <a class="btn order-btn" data-order-item="garlic" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="garlic"></div>
             </div>
           </article>
           <article class="card mini">
             <div class="card-art">
-              <img style="--zoom: 1.35; transform-origin: 50% 50%; object-position: 50% 50%" src="https://images.pexels.com/photos/34722097/pexels-photo-34722097.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="wedges_name" alt="ودجز بطاطا" loading="lazy">
+              <img style="--zoom: 1.35; transform-origin: 50% 50%; object-position: 50% 50%" src="https://images.pexels.com/photos/34722097/pexels-photo-34722097.jpeg?auto=compress&cs=tinysrgb&w=700" data-alt="wedges_name" alt="ويدجز بطاطا" loading="lazy">
             </div>
             <div class="card-body">
-              <h3 data-i18n="wedges_name">ودجز بطاطا</h3>
+              <h3 data-i18n="wedges_name">ويدجز بطاطا</h3>
               <span class="price" data-i18n="wedges_price">1.75 د.أ</span>
-              <a class="btn order-btn" data-order-item="wedges" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="wedges"></div>
             </div>
           </article>
           <article class="card mini">
@@ -896,7 +966,7 @@
             <div class="card-body">
               <h3 data-i18n="wings_name">أجنحة دجاج</h3>
               <span class="price" data-i18n="wings_price">2.75 د.أ</span>
-              <a class="btn order-btn" data-order-item="wings" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="wings"></div>
             </div>
           </article>
           <article class="card mini">
@@ -906,7 +976,7 @@
             <div class="card-body">
               <h3 data-i18n="salad_name">سلطة إيطالية</h3>
               <span class="price" data-i18n="salad_price">1.80 د.أ</span>
-              <a class="btn order-btn" data-order-item="salad" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="salad"></div>
             </div>
           </article>
         </div>
@@ -919,7 +989,7 @@
             <div class="card-body">
               <h3 data-i18n="lemonade_name">ليمون ونعناع</h3>
               <span class="price" data-i18n="lemonade_price">1.50 د.أ</span>
-              <a class="btn order-btn" data-order-item="lemonade" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="lemonade"></div>
             </div>
           </article>
           <article class="card mini">
@@ -929,7 +999,7 @@
             <div class="card-body">
               <h3 data-i18n="orange_name">عصير برتقال</h3>
               <span class="price" data-i18n="orange_price">1.50 د.أ</span>
-              <a class="btn order-btn" data-order-item="orange" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="orange"></div>
             </div>
           </article>
           <article class="card mini">
@@ -939,7 +1009,7 @@
             <div class="card-body">
               <h3 data-i18n="soda_name">مشروب غازي</h3>
               <span class="price" data-i18n="soda_price">0.50 د.أ</span>
-              <a class="btn order-btn" data-order-item="soda" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="soda"></div>
             </div>
           </article>
           <article class="card mini">
@@ -949,7 +1019,7 @@
             <div class="card-body">
               <h3 data-i18n="water_name">ماء</h3>
               <span class="price" data-i18n="water_price">0.35 د.أ</span>
-              <a class="btn order-btn" data-order-item="water" data-i18n="order_now" href="https://wa.me/962796959724" target="_blank" rel="noopener">اطلب الآن</a>
+              <div class="cart-slot" data-cart-item="water"></div>
             </div>
           </article>
         </div>
@@ -1003,12 +1073,14 @@
         <h2 data-i18n="offer_title">هل تريد موقعاً مثل هذا لمطعمك؟</h2>
         <p class="offer-intro" data-i18n="offer_intro">هذا نموذج أصمم مثله لمطعمك. راسلني لأعطيك السعر ومدة التنفيذ حسب احتياجك.</p>
         <div class="offer-grid">
-          <div class="offer-item"><strong data-i18n="offer_1_title">طلبات مباشرة على واتساب</strong><span data-i18n="offer_1_copy">الزبون يضغط على الصنف، وتصلك رسالة فيها اسمه وسعره.</span></div>
+          <div class="offer-item"><strong data-i18n="offer_1_title">طلبات مباشرة على واتساب</strong><span data-i18n="offer_1_copy">الزبون يختار أصنافه، وتصلك رسالة واحدة فيها الكميات والمجموع.</span></div>
           <div class="offer-item"><strong data-i18n="offer_2_title">عربي وإنجليزي</strong><span data-i18n="offer_2_copy">زر واحد يبدّل لغة الموقع كاملاً.</span></div>
           <div class="offer-item"><strong data-i18n="offer_3_title">مناسب للموبايل</strong><span data-i18n="offer_3_copy">تصميم واضح وسهل على شاشة الهاتف.</span></div>
           <div class="offer-item"><strong data-i18n="offer_4_title">بهوية مطعمك</strong><span data-i18n="offer_4_copy">اسمك وألوانك وصورك وقائمة طعامك.</span></div>
         </div>
+        <p class="offer-terms" id="offer-terms" hidden></p>
         <a class="btn" data-contact data-i18n="offer_cta" href="https://wa.me/962796959724" target="_blank" rel="noopener">راسلني عبر واتساب</a>
+        <p class="offer-by" data-i18n="offer_by">تصميم نديم، عمّان</p>
       </div>
     </section>
   </main>
@@ -1036,23 +1108,33 @@
 
   <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
     <div class="modal">
-      <h2 id="order-title" data-i18n="order_title">طلب سريع عبر واتساب</h2>
-      <p id="order-summary" data-i18n="order_summary">اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.</p>
+      <h2 id="order-title" data-i18n="cart_title">سلة الطلب</h2>
+      <p id="cart-empty" data-i18n="cart_empty">السلة فارغة. أضف ما تحب من القائمة.</p>
+      <div id="cart-content" hidden>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-total"><span data-i18n="total">المجموع</span><span id="cart-total"></span></div>
+        <button class="cart-clear" type="button" data-cart-clear data-i18n="cart_clear">إفراغ السلة</button>
+      </div>
       <div class="modal-actions">
-        <a class="btn" id="whatsapp-order" data-i18n="send_order" href="https://wa.me/962796959724?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D9%81%D9%90%D8%B1%D9%92%D9%86" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a>
+        <a class="btn" id="whatsapp-order" data-i18n="send_order" href="https://wa.me/962796959724" target="_blank" rel="noopener" hidden>إرسال الطلب عبر واتساب</a>
+        <a class="btn" id="browse-menu" data-i18n="explore_menu" href="#menu">استكشف القائمة</a>
         <button class="btn modal-close" type="button" data-close-order data-i18n="back_to_site">العودة للموقع</button>
       </div>
     </div>
   </div>
 
   <script>
+    // عرضك لأصحاب المطاعم: اكتب الأرقام هنا وسيظهر السطر تلقائياً بالعربي والإنجليزي.
+    // مثال: { priceFrom: 100, days: 7 } — اترك 0 لإخفاء أي منهما.
+    const offerTerms = { priceFrom: 0, days: 0 };
+
     const translations = {
       ar: {
         brand: 'بيتزا فِرْن',
         presentation: 'نموذج تصميم تجريبي — قابل للتخصيص بالكامل لهوية مطعمك',
         presentation_contact: 'تواصل معي عبر واتساب ←',
         nav_home: 'الرئيسية', nav_menu: 'قائمة الطعام', nav_story: 'قصتنا', nav_reviews: 'آراء العملاء',
-        cart: 'السلة', cart_title: 'سلة الطلب', cart_empty: 'السلة فارغة.', remove: 'حذف', order_now: 'اطلب الآن',
+        cart: 'السلة', cart_title: 'سلة الطلب', cart_empty: 'السلة فارغة. أضف ما تحب من القائمة.', cart_clear: 'إفراغ السلة', total: 'المجموع', currency: 'د.أ', increase: 'زيادة', decrease: 'إنقاص', order_now: 'اطلب الآن',
         fresh_daily: '🔥 تُخبز طازجة كل يوم',
         hero_title: 'بيتزا بحبّ <span>إيطالي</span> ونكهة عربية',
         hero_copy: 'عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية. نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.',
@@ -1084,17 +1166,16 @@
         reviewer_3: 'ليان يوسف', role_3: 'عميلة جديدة',
         footer_hours: 'مُخبوزة بحب، تُقدَّم ساخنة — كل يوم من 2 ظهرًا حتى 11 مساءً.',
         quick_links: 'روابط سريعة', map_link: 'موقع المطعم على الخريطة (مثال)', contact_us: 'تواصل معنا', whatsapp: 'واتساب',
-        order_title: 'طلب سريع عبر واتساب', order_summary: 'اختر صنفاً من القائمة أو أرسل طلباً عاماً إلى بيتزا فِرْن.',
         send_order: 'إرسال الطلب عبر واتساب', back_to_site: 'العودة للموقع',
-        order_selected: 'اختياراتك', send_prompt: 'اضغط للإرسال عبر واتساب.',
-        generic_order: 'طلب تجريبي\nمرحباً، أود طلب بيتزا من موقع بيتزا فِرْن',
-        item_order: 'طلب تجريبي\nمرحباً، أود طلب',
+        item_order: 'طلب تجريبي\nمرحباً، أود طلب:',
         offer_kicker: 'لأصحاب المطاعم',
         offer_title: 'هل تريد موقعاً مثل هذا لمطعمك؟',
         offer_intro: 'هذا نموذج أصمم مثله لمطعمك. راسلني لأعطيك السعر ومدة التنفيذ حسب احتياجك.',
         offer_cta: 'راسلني عبر واتساب',
+        offer_by: 'تصميم نديم، عمّان',
+        offer_intro_priced: 'هذا نموذج أصمم مثله لمطعمك. راسلني وأخبرني بما تحتاجه.',
         offer_1_title: 'طلبات مباشرة على واتساب',
-        offer_1_copy: 'الزبون يضغط على الصنف، وتصلك رسالة فيها اسمه وسعره.',
+        offer_1_copy: 'الزبون يختار أصنافه، وتصلك رسالة واحدة فيها الكميات والمجموع.',
         offer_2_title: 'عربي وإنجليزي',
         offer_2_copy: 'زر واحد يبدّل لغة الموقع كاملاً.',
         offer_3_title: 'مناسب للموبايل',
@@ -1112,7 +1193,7 @@
         beef_name: 'لحمة وبصل', beef_price: '4.50 د.أ',
         starters: 'مقبلات',
         garlic_name: 'خبز بالثوم والجبنة', garlic_price: '1.50 د.أ',
-        wedges_name: 'ودجز بطاطا', wedges_price: '1.75 د.أ',
+        wedges_name: 'ويدجز بطاطا', wedges_price: '1.75 د.أ',
         wings_name: 'أجنحة دجاج', wings_price: '2.75 د.أ',
         salad_name: 'سلطة إيطالية', salad_price: '1.80 د.أ',
         drinks: 'مشروبات',
@@ -1120,18 +1201,17 @@
         orange_name: 'عصير برتقال', orange_price: '1.50 د.أ',
         soda_name: 'مشروب غازي', soda_price: '0.50 د.أ',
         water_name: 'ماء', water_price: '0.35 د.أ',
-        order_item: 'اطلب عبر واتساب',
         sample_note: 'آراء توضيحية ضمن النموذج، تُستبدل بآراء زبائن مطعمك.',
         contact_message: 'مرحباً، أريد التواصل معك حول تصميم موقع لمطعمي',
         menu_open: 'فتح القائمة',
         menu_close: 'إغلاق القائمة'
       },
       en: {
-        brand: 'Pizza Furn',
+        brand: 'Pizza Forn',
         presentation: 'Demo design — fully customizable for your restaurant brand',
         presentation_contact: 'Contact me on WhatsApp →',
         nav_home: 'Home', nav_menu: 'Menu', nav_story: 'Our Story', nav_reviews: 'Reviews',
-        cart: 'Cart', cart_title: 'Your Cart', cart_empty: 'Your cart is empty.', remove: 'Remove', order_now: 'Order Now',
+        cart: 'Cart', cart_title: 'Your Cart', cart_empty: 'Your cart is empty. Add something from the menu.', cart_clear: 'Empty cart', total: 'Total', currency: 'JOD', increase: 'Add one', decrease: 'Remove one', order_now: 'Order Now',
         fresh_daily: '🔥 Freshly baked every day',
         hero_title: 'Pizza with <span>Italian</span> love and Arabic flavor',
         hero_copy: '48-hour fermented dough, fresh tomatoes, premium cheese, and carefully selected ingredients. Baked in a stone oven and served hot and crisp.',
@@ -1163,17 +1243,16 @@
         reviewer_3: 'Layan Youssef', role_3: 'New customer',
         footer_hours: 'Made with love, served hot — every day from 2 PM to 11 PM.',
         quick_links: 'Quick links', map_link: 'Restaurant location (sample)', contact_us: 'Contact us', whatsapp: 'WhatsApp',
-        order_title: 'Quick WhatsApp Order', order_summary: 'Choose an item from the menu or send a general order to Pizza Furn.',
         send_order: 'Send Order on WhatsApp', back_to_site: 'Back to site',
-        order_selected: 'Your choices', send_prompt: 'Tap to send on WhatsApp.',
-        generic_order: 'Demo order\nHello, I would like to order a pizza from Pizza Furn',
-        item_order: 'Demo order\nHello, I would like to order',
+        item_order: 'Demo order\nHello, I would like to order:',
         offer_kicker: 'For restaurant owners',
         offer_title: 'Want a site like this for your restaurant?',
         offer_intro: 'This is a sample of what I can design for you. Message me for a price and timeline based on what you need.',
         offer_cta: 'Message me on WhatsApp',
+        offer_by: 'Designed by Nadeem, Amman',
+        offer_intro_priced: 'This is a sample of what I can design for you. Message me and tell me what you need.',
         offer_1_title: 'Orders straight to WhatsApp',
-        offer_1_copy: 'Customers tap a dish and you get a message with its name and price.',
+        offer_1_copy: 'Customers fill a cart and you get one message with quantities and the total.',
         offer_2_title: 'Arabic and English',
         offer_2_copy: 'One button switches the whole site.',
         offer_3_title: 'Made for mobile',
@@ -1184,7 +1263,7 @@
         garden_desc: 'Peppers, green olives, red onion, and mozzarella.',
         pepperoni_desc: 'Beef pepperoni, mozzarella, and oregano.',
         mushroom_desc: 'Fresh mushrooms, cream sauce, and mozzarella.',
-        beef_desc: 'Shredded beef, onion, and mozzarella.',
+        beef_desc: 'Ground beef, onion, and mozzarella.',
         garden_name: 'Garden Vegetables', garden_price: '3.50 JOD',
         pepperoni_name: 'Pepperoni', pepperoni_price: '4.20 JOD',
         mushroom_name: 'Creamy Mushroom', mushroom_price: '3.90 JOD',
@@ -1199,7 +1278,6 @@
         orange_name: 'Orange Juice', orange_price: '1.50 JOD',
         soda_name: 'Soft Drink', soda_price: '0.50 JOD',
         water_name: 'Water', water_price: '0.35 JOD',
-        order_item: 'Order on WhatsApp',
         sample_note: 'Sample reviews for this demo, to be replaced with your own customers’ reviews.',
         contact_message: 'Hello, I would like to talk to you about a website for my restaurant',
         menu_open: 'Open menu',
@@ -1208,34 +1286,88 @@
     };
 
     const orderModal = document.querySelector('#order-modal');
-    const orderSummary = document.querySelector('#order-summary');
     const whatsappOrder = document.querySelector('#whatsapp-order');
     const langToggle = document.querySelector('[data-lang-toggle]');
     const navLinks = document.querySelector('#nav-links');
     const menuToggle = document.querySelector('[data-menu-toggle]');
     const waLink = text => `https://wa.me/962796959724?text=${encodeURIComponent(text)}`;
     let currentLang = localStorage.getItem('pizza-lang') || 'ar';
-    let selectedItems = [];
+    const cartSlots = document.querySelectorAll('[data-cart-item]');
+    const itemIds = [...cartSlots].map(slot => slot.dataset.cartItem);
+    let cart = {};
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('pizza-cart')) || {};
+      itemIds.forEach(id => { if (saved[id] > 0) cart[id] = Math.min(99, Math.floor(saved[id])); });
+    } catch (error) { cart = {}; }
 
-    function updateOrderSummary() {
+    // الأسعار بالقروش لتجنب أخطاء الكسور
+    const priceOf = id => Math.round(parseFloat(translations.en[`${id}_price`]) * 100);
+    const money = amount => `${(amount / 100).toFixed(2)} ${translations[currentLang].currency}`;
+
+    function stepper(id) {
       const t = translations[currentLang];
-      if (!selectedItems.length) {
-        orderSummary.textContent = t.order_summary;
-        whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(t.generic_order)}`;
-        return;
-      }
-      const itemText = selectedItems.map(item => item[currentLang]).join(currentLang === 'ar' ? '، ' : ', ');
-      orderSummary.textContent = `${t.order_selected}: ${itemText}. ${t.send_prompt}`;
-      whatsappOrder.href = `https://wa.me/962796959724?text=${encodeURIComponent(`${t.item_order} ${itemText} ${currentLang === 'ar' ? 'من موقع بيتزا فِرْن' : 'from Pizza Furn'}`)}`;
+      const name = t[`${id}_name`];
+      return `<div class="stepper">
+        <button type="button" data-step="-1" data-id="${id}" aria-label="${t.decrease}: ${name}">−</button>
+        <span aria-live="polite">${cart[id]}</span>
+        <button type="button" data-step="1" data-id="${id}" aria-label="${t.increase}: ${name}">+</button>
+      </div>`;
     }
 
-    function updateLinks() {
+    function renderCart() {
       const t = translations[currentLang];
-      document.querySelectorAll('[data-order-item]').forEach(link => {
-        const item = link.dataset.orderItem;
-        link.href = waLink(`${t.item_order} ${t[`${item}_name`]} (${t[`${item}_price`]})`);
-        link.setAttribute('aria-label', `${t.order_item}: ${t[`${item}_name`]}`);
+      const ids = itemIds.filter(id => cart[id]);
+      const count = ids.reduce((sum, id) => sum + cart[id], 0);
+      const total = ids.reduce((sum, id) => sum + cart[id] * priceOf(id), 0);
+
+      cartSlots.forEach(slot => {
+        const id = slot.dataset.cartItem;
+        slot.innerHTML = cart[id]
+          ? stepper(id)
+          : `<button class="btn order-btn" type="button" data-step="1" data-id="${id}" aria-label="${t.add_to_cart}: ${t[`${id}_name`]}">${t.add_to_cart}</button>`;
       });
+      document.querySelector('#cart-list').innerHTML = ids.map(id =>
+        `<li class="cart-row"><div><strong>${t[`${id}_name`]}</strong><small>${money(cart[id] * priceOf(id))}</small></div>${stepper(id)}</li>`).join('');
+      document.querySelector('#cart-total').textContent = money(total);
+      document.querySelector('#cart-empty').hidden = count > 0;
+      document.querySelector('#cart-content').hidden = count === 0;
+      document.querySelector('#browse-menu').hidden = count > 0;
+      whatsappOrder.hidden = count === 0;
+      document.querySelector('[data-open-order]').textContent = count ? `${t.cart} (${count})` : t.order_now;
+
+      const lines = ids.map(id => `- ${cart[id]} × ${t[`${id}_name`]} (${money(cart[id] * priceOf(id))})`);
+      whatsappOrder.href = waLink([t.item_order, ...lines, `${t.total}: ${money(total)}`].join('\n'));
+      try { sessionStorage.setItem('pizza-cart', JSON.stringify(cart)); } catch (error) {}
+    }
+
+    function changeItem(button) {
+      const id = button.dataset.id;
+      const step = Number(button.dataset.step);
+      const inModal = orderModal.contains(button);
+      const scope = inModal ? '#cart-list' : `[data-cart-item="${id}"]`;
+      cart[id] = Math.min(99, (cart[id] || 0) + step);
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+      const next = document.querySelector(`${scope} [data-id="${id}"][data-step="${step}"]`)
+        || document.querySelector(`${scope} [data-id="${id}"]`)
+        || orderModal.querySelector('.modal-close');
+      next.focus({ preventScroll: true });
+    }
+
+    function updateOffer() {
+      const t = translations[currentLang];
+      const { priceFrom, days } = offerTerms;
+      const ar = currentLang === 'ar';
+      const daysText = ar
+        ? (days === 1 ? 'يوم واحد' : days === 2 ? 'يومين' : `${days} ${days <= 10 ? 'أيام' : 'يوماً'}`)
+        : `${days} ${days === 1 ? 'day' : 'days'}`;
+      const parts = [];
+      if (priceFrom) parts.push(ar ? `السعر يبدأ من ${priceFrom} د.أ` : `From ${priceFrom} JOD`);
+      if (days) parts.push(ar ? `التنفيذ خلال ${daysText}` : `Ready in ${daysText}`);
+      const terms = document.querySelector('#offer-terms');
+      terms.textContent = parts.join(' · ');
+      terms.hidden = !parts.length;
+      if (priceFrom && days) document.querySelector('.offer-intro').textContent = t.offer_intro_priced;
       document.querySelectorAll('[data-contact]').forEach(link => { link.href = waLink(t.contact_message); });
     }
 
@@ -1252,7 +1384,7 @@
       const t = translations[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.title = lang === 'ar' ? 'بيتزا فرن | طعم لا يُنسى' : 'Pizza Furn | Unforgettable Taste';
+      document.title = lang === 'ar' ? 'بيتزا فرن | طعم لا يُنسى' : 'Pizza Forn | Unforgettable Taste';
       document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.dataset.i18n;
         if (!t[key]) return;
@@ -1264,8 +1396,8 @@
       langToggle.setAttribute('aria-label', lang === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic');
       document.querySelector('.nav-links').setAttribute('aria-label', lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
       localStorage.setItem('pizza-lang', lang);
-      updateOrderSummary();
-      updateLinks();
+      renderCart();
+      updateOffer();
       setMenu(false);
     }
 
@@ -1285,6 +1417,16 @@
       if (!event.target.closest('.nav')) setMenu(false);
     });
     document.querySelectorAll('[data-open-order]').forEach(button => button.addEventListener('click', openOrderModal));
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-step]');
+      if (button) changeItem(button);
+    });
+    document.querySelector('[data-cart-clear]').addEventListener('click', () => {
+      cart = {};
+      renderCart();
+      orderModal.querySelector('.modal-close').focus();
+    });
+    document.querySelector('#browse-menu').addEventListener('click', closeOrderModal);
     document.querySelector('[data-close-order]').addEventListener('click', closeOrderModal);
     orderModal.addEventListener('click', event => {
       if (event.target === orderModal) closeOrderModal();
