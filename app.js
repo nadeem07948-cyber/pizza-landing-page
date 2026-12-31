@@ -78,6 +78,7 @@ const translations = {
     sample_note: 'آراء توضيحية ضمن النموذج، تُستبدل بآراء زبائن مطعمك.',
     contact_message: 'مرحباً، أريد التواصل معك حول تصميم موقع لمطعمي',
     menu_open: 'فتح القائمة',
+    theme_dark: 'تفعيل الوضع الداكن', theme_light: 'تفعيل الوضع الفاتح',
     menu_close: 'إغلاق القائمة'
   },
   en: {
@@ -155,6 +156,7 @@ const translations = {
     sample_note: 'Sample reviews for this demo, to be replaced with your own customers’ reviews.',
     contact_message: 'Hello, I would like to talk to you about a website for my restaurant',
     menu_open: 'Open menu',
+    theme_dark: 'Switch to dark mode', theme_light: 'Switch to light mode',
     menu_close: 'Close menu'
   }
 };
@@ -162,6 +164,7 @@ const translations = {
 const orderModal = document.querySelector('#order-modal');
 const whatsappOrder = document.querySelector('#whatsapp-order');
 const langToggle = document.querySelector('[data-lang-toggle]');
+const themeToggle = document.querySelector('[data-theme-toggle]');
 const navLinks = document.querySelector('#nav-links');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const waLink = text => `https://wa.me/962796959724?text=${encodeURIComponent(text)}`;
@@ -248,6 +251,21 @@ function updateOffer() {
   document.querySelectorAll('[data-contact]').forEach(link => { link.href = waLink(t.contact_message); });
 }
 
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+function updateThemeUi() {
+  const t = translations[currentLang];
+  themeToggle.setAttribute('aria-label', isDark() ? t.theme_light : t.theme_dark);
+  document.querySelector('meta[name="theme-color"]').content = isDark() ? '#121214' : '#ffffff';
+}
+
+function toggleTheme() {
+  if (isDark()) delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = 'dark';
+  try { localStorage.setItem('pizza-theme', isDark() ? 'dark' : 'light'); } catch (error) {}
+  updateThemeUi();
+}
+
 function setMenu(open) {
   const t = translations[currentLang];
   navLinks.classList.toggle('open', open);
@@ -275,6 +293,7 @@ function applyLanguage(lang) {
   try { localStorage.setItem('pizza-lang', lang); } catch (error) {}
   renderCart();
   updateOffer();
+  updateThemeUi();
   setMenu(false);
 }
 
@@ -289,6 +308,7 @@ function closeOrderModal() {
   document.documentElement.classList.remove('locked');
 }
 
+themeToggle.addEventListener('click', toggleTheme);
 langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
 menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 navLinks.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
