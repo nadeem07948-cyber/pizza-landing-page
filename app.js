@@ -280,13 +280,13 @@ function applyLanguage(lang) {
 
 function openOrderModal() {
   orderModal.classList.add('open');
-  document.body.classList.add('locked');
+  document.documentElement.classList.add('locked');
   orderModal.querySelector('.modal-close').focus();
 }
 
 function closeOrderModal() {
   orderModal.classList.remove('open');
-  document.body.classList.remove('locked');
+  document.documentElement.classList.remove('locked');
 }
 
 langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
