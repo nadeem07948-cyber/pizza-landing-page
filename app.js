@@ -9,7 +9,7 @@ const translations = {
     presentation_contact: 'تواصل معي عبر واتساب ←',
     nav_home: 'الرئيسية', nav_menu: 'قائمة الطعام', nav_story: 'قصتنا', nav_reviews: 'آراء العملاء',
     cart: 'السلة', cart_title: 'سلة الطلب', cart_empty: 'السلة فارغة. أضف ما تحب من القائمة.', cart_clear: 'إفراغ السلة', total: 'المجموع', currency: 'د.أ', increase: 'زيادة', decrease: 'إنقاص', order_now: 'اطلب الآن',
-    fresh_daily: '🔥 تُخبز طازجة كل يوم',
+    fresh_daily: 'تُخبز طازجة كل يوم',
     hero_title: 'بيتزا بحبّ <span>إيطالي</span> ونكهة عربية',
     hero_copy: 'عجينة مخمرة 48 ساعة، طماطم طبيعية، جبنة فاخرة، ومكونات مختارة بعناية. نخبزها في فرن حجري حتى تصل إليك ساخنة ومقرمشة.',
     explore_menu: 'استكشف القائمة', our_story: 'تعرف على قصتنا ←',
@@ -65,7 +65,7 @@ const translations = {
     pepperoni_name: 'بيبروني', pepperoni_price: '4.20 د.أ',
     mushroom_name: 'فطر وكريمة', mushroom_price: '3.90 د.أ',
     beef_name: 'لحمة وبصل', beef_price: '4.50 د.أ',
-    starters: 'مقبلات',
+    pizza_tab: 'بيتزا', starters: 'مقبلات',
     garlic_name: 'خبز بالثوم والجبنة', garlic_price: '1.50 د.أ',
     wedges_name: 'ويدجز بطاطا', wedges_price: '1.75 د.أ',
     wings_name: 'أجنحة دجاج', wings_price: '2.75 د.أ',
@@ -86,7 +86,7 @@ const translations = {
     presentation_contact: 'Contact me on WhatsApp →',
     nav_home: 'Home', nav_menu: 'Menu', nav_story: 'Our Story', nav_reviews: 'Reviews',
     cart: 'Cart', cart_title: 'Your Cart', cart_empty: 'Your cart is empty. Add something from the menu.', cart_clear: 'Empty cart', total: 'Total', currency: 'JOD', increase: 'Add one', decrease: 'Remove one', order_now: 'Order Now',
-    fresh_daily: '🔥 Freshly baked every day',
+    fresh_daily: 'Freshly baked every day',
     hero_title: 'Pizza with <span>Italian</span> love and Arabic flavor',
     hero_copy: '48-hour fermented dough, fresh tomatoes, premium cheese, and carefully selected ingredients. Baked in a stone oven and served hot and crisp.',
     explore_menu: 'Explore Menu', our_story: 'Discover our story →',
@@ -142,7 +142,7 @@ const translations = {
     pepperoni_name: 'Pepperoni', pepperoni_price: '4.20 JOD',
     mushroom_name: 'Creamy Mushroom', mushroom_price: '3.90 JOD',
     beef_name: 'Beef and Onion', beef_price: '4.50 JOD',
-    starters: 'Starters',
+    pizza_tab: 'Pizza', starters: 'Starters',
     garlic_name: 'Cheesy Garlic Bread', garlic_price: '1.50 JOD',
     wedges_name: 'Potato Wedges', wedges_price: '1.75 JOD',
     wings_name: 'Chicken Wings', wings_price: '2.75 JOD',
@@ -280,11 +280,13 @@ function applyLanguage(lang) {
 
 function openOrderModal() {
   orderModal.classList.add('open');
+  document.body.classList.add('locked');
   orderModal.querySelector('.modal-close').focus();
 }
 
 function closeOrderModal() {
   orderModal.classList.remove('open');
+  document.body.classList.remove('locked');
 }
 
 langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
@@ -316,3 +318,18 @@ document.addEventListener('keydown', event => {
 });
 
 applyLanguage(currentLang);
+
+// ظهور هادئ للعناصر التي تقع أسفل الشاشة
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+    entry.target.classList.add('shown');
+    observer.unobserve(entry.target);
+    entry.target.addEventListener('transitionend', () => entry.target.classList.remove('reveal', 'shown'), { once: true });
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.section-head, .card, .story-item, .review-card, .offer-item').forEach(element => {
+    if (element.getBoundingClientRect().top < innerHeight) return;
+    element.classList.add('reveal');
+    observer.observe(element);
+  });
+}
